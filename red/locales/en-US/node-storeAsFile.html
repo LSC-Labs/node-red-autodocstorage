@@ -23,6 +23,12 @@
         <dd>Do not copy the file, if the target exists. Message will be sent on port 2</dd>
     </dl>
 
+    <h3>Remove superfluous spaces</h3>
+    <p>If enabled (default), the resolved path and file name are cleaned after all properties
+    have been substituted: multiple spaces are reduced to one, and leading and trailing spaces
+    are removed from every path segment, from the file name and in front of the file extension.
+    Example: <code>" Invoice  2026-12-12 .pdf"</code> becomes <code>"Invoice 2026-12-12.pdf"</code>.</p>
+
     <h3>Outputs</h3>
     <ol class="node-ports">
         <li ><code>file stored</code> : The file was successfully stored.</li>

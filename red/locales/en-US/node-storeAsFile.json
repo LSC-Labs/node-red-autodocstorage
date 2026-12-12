@@ -36,6 +36,10 @@
         "FileMask": {
             "label": "File mask"
         },
+        "TrimSpaces": {
+            "label": "Spaces",
+            "text" : "remove superfluous spaces in path and file name"
+        },
         "TraceMode": {
             "label": "Trace",
             "text" : "Enable trace mode"

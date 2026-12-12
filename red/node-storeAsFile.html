@@ -38,6 +38,12 @@
         <label for="node-input-fileMask"><i class="fa fa-file-o"></i> <span data-i18n="storeAsFile.FileMask.label"></span></label>
         <input  id="node-input-fileMask" type="text"  placeholder="$(filename).pdf">
     </div>
+    <!-- Remove superfluous spaces from path and file name -->
+    <div class="form-row">
+        <label for="node-input-trimSpaces"><i class="fa fa-scissors"></i> <span data-i18n="storeAsFile.TrimSpaces.label"></span></label>
+        <input type="checkbox" id="node-input-trimSpaces" style="vertical-align:top; width:auto;">
+        <label style="width:auto;"> <span data-i18n="storeAsFile.TrimSpaces.text"></span></label>
+    </div>
     <!-- Tracing on / off -->
     <div class="form-row">
         <label for="node-input-TraceMode" ><i class="fa fa-bolt"></i> <span data-i18n="storeAsFile.TraceMode.label"></label>
@@ -80,6 +86,8 @@
             writeLog:       { value: false },
 
             writeCopyLog:   { value: false },
+
+            trimSpaces:     { value: true },
 
             TraceMode:      { value: false },
 

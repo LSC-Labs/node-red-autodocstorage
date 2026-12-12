@@ -39,6 +39,40 @@ module.exports = function(RED) {
         return(strResultName);
     }
 
+    /**
+     * Removes superfluous spaces from a file name:
+     * - multiple spaces are reduced to one
+     * - leading and trailing spaces are removed
+     * - spaces in front of the file extension are removed
+     * @param {string} strFileName
+     * @returns cleaned file name
+     */
+    function cleanFileName(strFileName) {
+        if(!strFileName) return(strFileName);
+        let strResult = strFileName.replace(/[ \t]+/g, " ").trim();
+        let strExtension = PATH.extname(strResult);
+        if(strExtension) {
+            let strNameWithoutExt = strResult.substring(0, strResult.length - strExtension.length);
+            strResult = strNameWithoutExt.trim() + strExtension.trim();
+        }
+        return(strResult);
+    }
+
+    /**
+     * Removes superfluous spaces from a path:
+     * every path segment (separated by '/' or '\') is cleaned,
+     * the separators themselves are kept as they are.
+     * @param {string} strPathName
+     * @returns cleaned path
+     */
+    function cleanPathName(strPathName) {
+        if(!strPathName) return(strPathName);
+        return(strPathName
+            .split(/([\/\\])/)
+            .map(strPart => (strPart === "/" || strPart === "\\") ? strPart : strPart.replace(/[ \t]+/g, " ").trim())
+            .join(""));
+    }
+
     /* Prepare the document for LSC-AutoDocStore processing */
     function storeAsFileNode(oConfig) {
         RED.nodes.createNode(this,oConfig);
@@ -54,9 +88,13 @@ module.exports = function(RED) {
 
             let strAddress = oTextParser.substituteLine(StorageLocation.Address);
             let strPathName = oTextParser.substituteLine(oConfig.filePath);
-            
-            let strFullPathName = PATH.join(strAddress,strPathName);
             let strFileMask = oTextParser.substituteLine(oConfig.fileMask);
+            if(oConfig.trimSpaces) {
+                strPathName = cleanPathName(strPathName);
+                strFileMask = cleanFileName(strFileMask);
+            }
+
+            let strFullPathName = PATH.join(strAddress,strPathName);
             let strFileName = getFinalFileName(strFullPathName,strFileMask,oConfig);
             oContext.log(" - storage address : " + strAddress);
             oContext.log(" - config filePath : " + strPathName);
