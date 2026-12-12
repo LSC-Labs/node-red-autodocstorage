@@ -2,4 +2,6 @@
 /src/types
 /node_modules/
 /red/test/
+.DS_Store
+/red/nodes/
 lsc-labs-node-red-contrib-autodocstorage-1.0.0.tgz
