@@ -110,14 +110,14 @@ export class CStirlingService {
     }
 
     /**
-     * Workhorse to call the Sterling Service
+     * Workhorse to call the Stirling Service
      * @param {string} strAddress Address of the Rest API
      * @param {*} strFileName Filename to be read (must be set to a valid name) or an array of filenames i.E. for Image to pdf call
      * @param {*} tElementList Elements will be set in body key / values
      * @param {*} oFileContent if not defined, content will be read from strFileName, otherwise, this is the content of the file (single file only)
      * @returns 
      */
-    async callSterlingService(strAddress:string, strFileName:string|string[], tElementList:any, oFileContent:any) {
+    async callStirlingService(strAddress:string, strFileName:string|string[], tElementList:any, oFileContent:any) {
         let oAddressURL = new URL(strAddress);
         this.trace(" - preparing Stirling service call : " + strAddress)
         let oFormData = new FormData();
@@ -178,7 +178,7 @@ export class CStirlingService {
         this.trace(`getTextOf(${strFileName})`);
         if (!oOptions) oOptions = {};
         if(funcCallBack) {
-            this.callSterlingService(
+            this.callStirlingService(
                 this.ServiceAddress + "/" + REST_API_TEXT_OF_PDF,
                 strFileName,
                 {
@@ -206,7 +206,7 @@ export class CStirlingService {
     public async getTextOfAsync(strFileName:string, oOptions:any, oFileContent?:any) : Promise<string> {
         this.trace(`getTextOf(${strFileName})`);
         if (!oOptions) oOptions = {};
-        let oResult = await this.callSterlingService(
+        let oResult = await this.callStirlingService(
             this.ServiceAddress + "/" + REST_API_TEXT_OF_PDF,
             strFileName,
             {
@@ -240,7 +240,7 @@ export class CStirlingService {
         this.trace(`enrichWithText('${strFileName}')`);
         if (!oOptions) oOptions = {};
         if(funcCallBack) {
-            this.callSterlingService(
+            this.callStirlingService(
                 this.ServiceAddress + "/" + REST_API_PDF_WITH_OCR,
                 strFileName,
                 {
@@ -275,7 +275,7 @@ export class CStirlingService {
     public async enrichWithTextAsync(strFileName:string, oOptions?:any, oFileContent?:any) {
         this.trace(`enrichWithTextAsync('${strFileName}')`);
         if (!oOptions) oOptions = {};
-        let oResult = await this.callSterlingService(
+        let oResult = await this.callStirlingService(
             this.ServiceAddress + "/" + REST_API_PDF_WITH_OCR,
             strFileName,
             {
@@ -302,7 +302,7 @@ export class CStirlingService {
         this.trace(`getMetaInfoOf('${strFileName}')`);
         if (!oOptions) oOptions = {};
         if(funcCallBack) {
-            this.callSterlingService(
+            this.callStirlingService(
                 this.ServiceAddress + "/" + REST_API_INFO_OF_PDF,
                 strFileName,
                 { },
@@ -323,7 +323,7 @@ export class CStirlingService {
     public async getMetaInfoOfAsync(strFileName:string,  oOptions:any, oFileContent:any) {
         this.trace(`getMetaInfoOfAsync('${strFileName}')`);
         if (!oOptions) oOptions = {};
-        let oResult = await this.callSterlingService(
+        let oResult = await this.callStirlingService(
             this.ServiceAddress + "/" + REST_API_INFO_OF_PDF,
             strFileName,
             oOptions,
@@ -341,7 +341,7 @@ export class CStirlingService {
         this.trace(`buildFromPicture(${strFileNames})`);
         if(!oOptions) oOptions = {};
         if(funcCallBack) {
-            this.callSterlingService(
+            this.callStirlingService(
                 this.ServiceAddress + "/" + REST_API_PDF_FROM_PIC,
                 strFileNames,
                 oOptions,
@@ -362,7 +362,7 @@ export class CStirlingService {
     public async buildFromPicturesAsync(strFileNames:string|string[], oOptions:any, oFileContent?:any) {
         this.trace(`buildFromPictureAsync(${strFileNames})`);
         if(!oOptions) oOptions = {};
-        let oResult = await this.callSterlingService(
+        let oResult = await this.callStirlingService(
             this.ServiceAddress + "/" + REST_API_PDF_FROM_PIC,
             strFileNames,
             {

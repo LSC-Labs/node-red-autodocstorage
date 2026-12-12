@@ -20,7 +20,7 @@ With this tests, you can test the different property setting nodes.
 2. Properties depending on the content
 3. Auto Properties, using file infos and content.
 
-## Sterling Service Tests
+## Stirling Service Tests
 ![Operation](./testPage-stirling.png)
 Test the Stirling functionialities with this tests. Be aware to configure your Stirling Service first in the build PDF node first.
 

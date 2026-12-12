@@ -21,7 +21,7 @@ module.exports = function(RED) {
             try {
                 if(FS.existsSync(oMsg.payload)) {
                     oNode.status(STATUS_ACTIVE);
-                    oContext.log(" - calling sterling service getTextOf(" + oMsg.payload + ")");
+                    oContext.log(" - calling Stirling service getTextOf(" + oMsg.payload + ")");
                     oStirlingService.getTextOfAsync(oMsg.payload,{ outputFormat: "txt" })
                         .then( strData => {
                             if(!oContext.isValidTextBlock(strData)) {
