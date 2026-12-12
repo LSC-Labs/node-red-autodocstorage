@@ -2,3 +2,4 @@ src
 red/test
 test/lower-case*
 lsc-labs-node-red-contrib*
+red/nodes
