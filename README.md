@@ -33,14 +33,14 @@ element|type|content
 
 node|short|objective
 :--|:--|:--
-["lock file"](doc/lockFile.md)|Locks and unlocks the source file|Avoid unexpected removement and supress additional flow triggers. Only when a file has no lock, it can be removed (default)
-["set props"](doc/setProps.md)|setting props|Fixed properties can be set, depending on the flow (i.E.) "Input=CommonArea"
-["search props"](doc/searchProps.md)|searching props|Context specific properties, like parts of the filename or the file content. Can search for existing and non existing entries.
-["auto props"](doc/autoProps.md)|Automatic props|Set default properties. The language (ENU, DEU, ISO) and timestamp of the document and file can be detected.
-["read PDF"](doc/readPDFText.md)|read pdf text|Extracts the text of a pdf document. (Needs Stirling Service in place)
-["ocr scan"](doc/scanPDFText.md)|read/scan pdf text|Initiates a OCR scan on a pdf document and extracts the text. Can replace the input file with an enriched version. You should use this node, after "read PDF" can not detect a valid text. (Needs Stirling Service in place)
+["lock file"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/lockFile.md)|Locks and unlocks the source file|Avoid unexpected removement and supress additional flow triggers. Only when a file has no lock, it can be removed (default)
+["set props"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/setProps.md)|setting props|Fixed properties can be set, depending on the flow (i.E.) "Input=CommonArea"
+["search props"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/searchProps.md)|searching props|Context specific properties, like parts of the filename or the file content. Can search for existing and non existing entries.
+["auto props"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/autoProps.md)|Automatic props|Set default properties. The language (ENU, DEU, ISO) and timestamp of the document and file can be detected.
+["read PDF"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/readPDFText.md)|read pdf text|Extracts the text of a pdf document. (Needs Stirling Service in place)
+["ocr scan"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/scanPDFText.md)|read/scan pdf text|Initiates a OCR scan on a pdf document and extracts the text. Can replace the input file with an enriched version. You should use this node, after "read PDF" can not detect a valid text. (Needs Stirling Service in place)
 "build PDF"|build a PDF file|Builds a new PDF file from one or more picture (jpg, png). The PDF does NOT contain a valid text, so you should use "scan PDF" after creating. (Needs Stirling Service in place)
-["store File"](storeFile.md)|store the file|Store the input file in a location by building the target path and name based on the properties found.
+["store File"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/storeFile.md)|store the file|Store the input file in a location by building the target path and name based on the properties found.
 
 ## Properties
 When setting text properties, you can reflect already existing properties, using the syntax `$(propertyname)`
@@ -55,9 +55,10 @@ $(propertyname?value1:value2)|If propertyname exists, the result will be value1,
 
 
 ## Test cases
-In the folder "examples" you find a sample workflow with some test cases for the node, so you can get familiar with it. 
+In the folder ["examples"](https://github.com/LSC-Labs/node-red-autodocstorage/tree/main/examples) you find a sample workflow with some test cases for the node, so you can get familiar with it. 
+After installing the package, the samples are also available in Node-RED via *Menu → Import → Examples → @lsc-labs/node-red-contrib-autodocstorage*.
 
-See: ["Test cases"](doc/testCases.md)
+See: ["Test cases"](https://github.com/LSC-Labs/node-red-autodocstorage/blob/main/doc/testCases.md)
 
 
 
