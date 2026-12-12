@@ -1,0 +1,40 @@
+
+<script type="text/html" data-help-name="store file">
+    <p>Salva il file nel file system.</p>
+    Il documento viene salvato nella posizione definita.
+    Il percorso dipende dalla posizione di archiviazione. Nel caso di un archivio su file,
+    il percorso è composto dall'indirizzo della posizione di archiviazione e dalla maschera del percorso di questo nodo.
+    <code>Posizione.Percorso + Maschera percorso del nodo</code>.
+    Come separatori di percorso si possono usare '/' o '\'.
+
+    <h3>Ingressi</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Il percorso del documento sorgente, in modo che possa essere indirizzato e trovato.</dd>
+    </dl>
+
+    <h3>Opzioni di destinazione</h3>
+    <dl>
+        <dt>sovrascrivi</dt>
+        <dd>Se il file esiste già, viene sovrascritto e sostituito.</dd>
+        <dt>rinomina</dt>
+        <dd>Se il file esiste già, viene aggiunto un indice e salvato come nuovo file (predefinito)</dd>
+        <dt>non copiare</dt>
+        <dd>Il file non viene copiato se la destinazione esiste. Il messaggio viene inviato sull'uscita 2</dd>
+    </dl>
+
+    <h3>Rimuovi spazi superflui</h3>
+    <p>Se l'opzione è attiva (predefinito), percorso e nome del file vengono ripuliti dopo la sostituzione di tutte le proprietà:
+    più spazi consecutivi vengono ridotti a uno, e gli spazi iniziali e finali vengono rimossi
+    in ogni segmento del percorso, nel nome del file e davanti all'estensione.
+    Esempio: <code>" Fattura  2026-12-12 .pdf"</code> diventa <code>"Fattura 2026-12-12.pdf"</code>.</p>
+
+    <h3>Uscite</h3>
+    <ol class="node-ports">
+        <li ><code>file stored</code> : Il file è stato salvato correttamente.</li>
+        <li ><code>store error</code> : Il file esiste e la modalità era "non copiare", oppure si è verificato un errore di I/O
+            durante la scrittura nella destinazione.
+        </li>
+    </ol>
+
+</script>

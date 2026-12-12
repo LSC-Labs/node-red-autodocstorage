@@ -1,0 +1,40 @@
+
+<script type="text/html" data-help-name="store file">
+    <p>Speichert die Datei im Dateisystem.</p>
+    Das Dokument wird am definierten Ort gespeichert.
+    Der Pfad hängt vom Speicherort ab. Bei einer Dateiablage
+    setzt sich der Pfad aus der Adresse des Speicherorts und der Pfadmaske dieses Nodes zusammen.
+    <code>Speicherort.Pfad + Pfadmaske des Nodes</code>.
+    Als Pfadtrenner sind '/' oder '\' möglich.
+
+    <h3>Eingänge</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Der Pfad zum Quelldokument, so dass es adressiert und gefunden werden kann.</dd>
+    </dl>
+
+    <h3>Ziel-Optionen</h3>
+    <dl>
+        <dt>überschreiben</dt>
+        <dd>Existiert die Datei bereits, wird sie überschrieben und ersetzt.</dd>
+        <dt>umbenennen</dt>
+        <dd>Existiert die Datei bereits, wird ein Index angehängt und sie als neue Datei gespeichert (Standard)</dd>
+        <dt>nicht kopieren</dt>
+        <dd>Die Datei wird nicht kopiert, wenn das Ziel existiert. Die Nachricht wird über Ausgang 2 gesendet</dd>
+    </dl>
+
+    <h3>Überflüssige Leerzeichen entfernen</h3>
+    <p>Ist die Option aktiv (Standard), werden Pfad und Dateiname nach dem Ersetzen aller Properties bereinigt:
+    Mehrere Leerzeichen werden zu einem zusammengefasst, und Leerzeichen am Anfang und Ende werden
+    in jedem Pfadabschnitt, im Dateinamen und vor der Dateiendung entfernt.
+    Beispiel: <code>" Rechnung  2026-12-12 .pdf"</code> wird zu <code>"Rechnung 2026-12-12.pdf"</code>.</p>
+
+    <h3>Ausgänge</h3>
+    <ol class="node-ports">
+        <li ><code>file stored</code> : Die Datei wurde erfolgreich gespeichert.</li>
+        <li ><code>store error</code> : Die Datei existiert und der Modus war "nicht kopieren", oder beim Schreiben
+            ins Ziel ist ein I/O-Fehler aufgetreten.
+        </li>
+    </ol>
+
+</script>

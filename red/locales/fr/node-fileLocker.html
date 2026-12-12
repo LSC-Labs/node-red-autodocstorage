@@ -1,0 +1,92 @@
+
+<script type="text/html" data-help-name="lock file">
+    <p>Verrouille/déverrouille un document pour le traitement</p>
+    Le verrou évite que le même document déclenche plusieurs traitements.
+    Si un fichier PDF est traité par OCR et enrichi (plus loin dans la chaîne), il est remplacé, ce qui provoquerait un déclenchement inattendu.
+    Pour l'éviter, le traitement s'arrête si un verrou valide (fichier de verrou) est en place.
+    Le fichier de verrou est enregistré au même endroit que le fichier, avec l'extension « .lock ».<br/>
+    <h3>Détails</h3>
+    Le nœud peut verrouiller un fichier, incrémenter le verrou ou déverrouiller le fichier.
+    <ol>
+        <li>Verrouiller le fichier<br/>
+            <ul>
+                <li>Si un fichier de verrou valide existe déjà, le traitement s'arrête.</li>
+                <li>Si aucun verrou n'existe, le module tente de le poser - le message est envoyé sur la sortie 1.</li>
+            </ul>
+        </li>
+        <li>Attendre que le fichier soit complet (modes de verrouillage uniquement)<br/>
+            Les nouveaux fichiers sont souvent signalés par le watcher alors qu'ils sont encore en cours d'écriture (par ex. par un scanner ou une copie réseau).
+            Si <i>Attente stable</i> est &gt; 0, le nœud pose d'abord le verrou puis attend que la taille et la date de modification
+            du fichier n'aient pas changé pendant ce nombre de secondes. Le message n'est envoyé sur la sortie 1 qu'ensuite.
+            Si le fichier ne devient pas stable en <i>Attente max.</i> secondes, ou s'il disparaît,
+            le verrou est retiré et le message est envoyé sur la sortie 3.
+            La valeur 0 désactive l'attente (comportement des versions précédentes).
+        </li>
+        <li>Verrouiller le fichier (incrémenter)<br/>
+            Pose le verrou (s'il n'existe pas) ou incrémente le compteur de verrou (s'il existe déjà).
+            Dans tous les cas, le message est envoyé sur la sortie 2.<br/>
+            Pour empêcher à coup sûr les déclenchements multiples par le même fichier, utilisez plutôt « Verrouiller le fichier ».
+        </li>
+        <li>Déverrouiller le fichier<br/>
+            Si un fichier de verrou valide existe, le compteur de verrou est décrémenté.
+            <ul>
+                <li>Si le compteur atteint 0, le fichier de verrou est supprimé et le message est envoyé sur la sortie 2.</li>
+                <li>Si le compteur n'est pas à 0, aucun message n'est envoyé, le traitement s'arrête.</li>
+            </ul>
+
+        </li>
+        <li>Déverrouiller le fichier (forcé)<br/>
+            Comme « Déverrouiller le fichier », mais sans tenir compte du compteur. Le verrou est supprimé immédiatement.
+        </li>
+
+    </ol>
+
+    <h3>Entrées</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Le chemin du document, de façon à pouvoir l'adresser et le trouver.</dd>
+    </dl>
+
+    <h3>Sorties</h3>
+    <ol class="node-ports">
+        <li >file locked<br/>
+            Le fichier a été verrouillé, soit en posant le verrou pour la première fois,
+            soit en incrémentant le verrou avec succès.
+        </li>
+        <li >file unlocked<br/>
+            Le fichier a été déverrouillé, le fichier de verrou a été supprimé.
+        </li>
+        <li >no lock possible<br/>
+            Le verrou n'a pas pu être posé/supprimé... Raisons :
+            <dl>
+                <dt>Pose ou incrémentation du verrou</dt>
+                <dd>
+                    <ol>
+                        <li>Lors de la pose du verrou, un fichier de verrou existe déjà.</li>
+                        <li>Lors de la pose du verrou, une erreur d'E/S s'est produite.</li>
+                        <li>Lors de l'incrémentation du verrou, une erreur d'E/S s'est produite.</li>
+                        <li>Lors de la suppression du verrou, aucun fichier de verrou n'existe - ou une erreur d'E/S s'est produite.</li>
+                    </ol>
+                </dd>
+                <dt>Suppression du verrou</dt>
+                <dd>
+                    <ol>
+                        <li>Lors de la suppression du verrou, aucun fichier de verrou n'existe - ou une erreur d'E/S s'est produite.</li>
+                    </ol>
+                </dd>
+            </dl>
+            En cas d'erreur d'E/S, vérifiez les droits d'accès de l'utilisateur Node-RED.
+        </li>
+        <li>not in scope<br/>
+            Le fichier d'entrée ne concerne pas ce nœud : le type d'événement ou les extensions définies ne correspondent pas.<br/>
+            Dans ce cas, le nœud n'effectue aucune action.
+        </li>
+    </ol>
+    Dans tous les cas, le message est transmis et contient :
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Le nom du fichier d'entrée.</dd>
+    </dl>
+
+
+</script>

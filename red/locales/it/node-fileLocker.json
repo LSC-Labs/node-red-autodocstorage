@@ -1,0 +1,62 @@
+{
+    "fileLocker": {
+        "Name" : {
+            "label": "Nome del nodo"
+        },
+        "LockMode": {
+            "label": "Modalità blocco",
+            "selectOptions": "Modalità di blocco",
+            "option": {
+                "setLock":          "Blocca il file per l'elaborazione",
+                "incrementLock":    "Blocca il file (incrementa il contatore)",
+                "removeLock":       "Sblocca il file (decrementa/rimuovi il blocco)",
+                "removeLockForce":  "Sblocca il file (forzato)"
+            },
+            "Tip":  [
+                        "<b>Estensioni</b>: ",
+                        "È previsto un elenco delle estensioni di file da elaborare.",
+                        "Il carattere jolly '*' può essere usato per tutte le estensioni.<br/>",
+                        "Il controllo delle estensioni NON distingue tra maiuscole e minuscole!",
+                        "Esempio: 'pdf;txt;...'"
+                    ]
+        },
+
+        "RemoveMode" : {
+            "Tip":
+                [
+                    "<b>Opzione Rimuovi</b>: ",
+                    "Usa questa opzione con cautela - elimina il file di ingresso,",
+                    "anche se non è stato possibile impostare o incrementare il blocco!"
+                ]
+            },
+
+        "FilterMasks": {
+            "label": "Estensioni"
+        },
+
+        "StableTime": {
+            "label": "Attesa stabile",
+            "text":  "secondi senza modifiche prima dell'elaborazione (0 = nessuna attesa)"
+        },
+
+        "MaxWaitTime": {
+            "label": "Attesa max.",
+            "text":  "secondi, poi rinuncia (uscita 3)"
+        },
+
+        "ChangeEvents": {
+            "label": "Modifiche",
+            "selectOptions": "Modifiche",
+            "option": {
+                "allChangeEvents": "tutte le modifiche",
+                "updateChangeEvent": "file nuovi / modificati",
+                "removeChangeEvent": "file rimossi / eliminati"
+            }
+        },
+
+        "RemoveWhenUnlocked": {
+            "label":    "Rimuovi",
+            "text" :    "Rimuovi il file di ingresso se non è presente alcun blocco."
+        }
+    }
+}

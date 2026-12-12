@@ -1,0 +1,9 @@
+{
+    "autoProperties": {
+        "Name" : {
+            "label": "Nom du nœud"
+        },
+
+        "Tip":  "<b>Astuce :</b> La langue et la date du document peuvent être détectées."
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "readPDFText": {
+        "Name" : {
+            "label": "Nom du nœud"
+        },
+        "Service": {
+            "label": "Service Stirling"
+        },
+        "MinLen": {
+            "label": "Long. min."
+        },
+         "TraceMode": {
+            "label": "Trace",
+            "text" : "Activer le mode trace"
+        },
+        "Tip":  [
+            "<b>Astuce :</b> ",
+            "Tous les caractères de la plage doivent être valides ( > 0x7 )."
+        ]
+
+    }
+}

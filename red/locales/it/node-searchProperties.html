@@ -1,0 +1,95 @@
+
+<script type="text/html" data-help-name="search props">
+    <p>Cerca, tramite espressioni regolari, le proprietà da impostare.</p>
+    La sorgente della ricerca può essere il contenuto testuale, il nome del file o il risultato dell'ultima ricerca.
+    <br/>
+    Il modulo supporta la definizione standard dei gruppi delle espressioni regolari e l'estensione
+    per i gruppi con nome "(?&lt;nomegruppo&gt;regex)". I gruppi servono a definire il contenuto della proprietà in base al testo.<br/>
+    <code>Suggerimento</code> Poiché le proprietà vengono sostituite, è possibile estendere o ridefinire proprietà già definite.
+    Ad esempio <code>Topic = "$(Topic)-segreto"</code>. Inoltre, nella definizione del valore è possibile usare una semplice logica se-allora-altrimenti (vedi esempi sotto)
+
+    <h3>Opzioni</h3>
+    <h4>Operazione</h4>
+    Definisce l'ingresso e la modalità di ricerca.
+    In caso di successo, le proprietà vengono impostate e l'ultimo risultato della ricerca viene aggiunto all'oggetto msg.
+    <h5>Ingresso</h5>
+    <ul>
+        <li><code>testo del documento</code><br/>
+            Cerca nell'intero testo del documento.
+        </li>
+        <li><code>ultimo risultato</code><br/>
+            Usa l'ultimo risultato del nodo "search props" precedente per restringere la ricerca.
+        </li>
+        <li><code>nome del file sorgente</code><br/>
+            Cerca nel nome del file sorgente (msg.payload).
+        </li>
+    </ul>
+    <h5>Modalità</h5>
+    <ul>
+        <li><code>tutte le corrispondenze</code><br/>
+            Vengono elaborate tutte le maschere di ricerca; le proprietà vengono impostate solo se corrispondono tutte.
+        </li>
+        <li><code>prima corrispondenza</code><br/>
+            L'elaborazione si interrompe alla prima corrispondenza.
+        </li>
+        <li><code>almeno una corrispondenza</code><br/>
+            Vengono elaborate tutte le maschere di ricerca, almeno una deve corrispondere.
+        </li>
+        <li><code>se nessuna corrispondenza</code><br/>
+            Se nessuna maschera corrisponde, l'area delle proprietà viene elaborata e il messaggio viene inviato sull'uscita 2.
+            Se c'è una corrispondenza, l'area delle proprietà <b>NON</b> viene elaborata
+            e il messaggio viene inviato sull'uscita 1.
+        </li>
+        <li><code>in ogni caso</code><br/>
+            Con o senza corrispondenza, l'area delle proprietà viene elaborata. A seconda che ci sia una corrispondenza o no,
+            il messaggio viene inviato sull'uscita 1 o 2.
+        </li>
+    </ul>
+    Tutte le corrispondenze entrano a far parte dell'"ultimo risultato" e vengono salvate nella proprietà del messaggio "lastMatchContent".
+    <h4>Primo gruppo</h4>
+    Se lo stesso nome di gruppo è usato in più maschere, normalmente prevale l'ultima corrispondenza.<br/>
+    Se questa opzione è attiva, la prima corrispondenza viene mantenuta e NON viene sostituita dalle successive.
+    <h3>Esempi</h3>
+    <h4>Maschere di ricerca</h4>
+    <dl>
+        <dt>(Jo).(?&lt;LastName&gt;Waschl)</dt>
+        <dd>Cerca il nome "Jo Waschl". I gruppi vengono impostati:
+            <ul><code>$(0) = "Jo Waschl" - il testo trovato.</code></ul>
+            <ul><code>$(1) = "Jo" - il primo gruppo.</code></ul>
+            <ul><code>$(2) = "Waschl" - il secondo gruppo.</code></ul>
+            <ul><code>$(LastName) = "Waschl" - poiché il gruppo ha un nome, è disponibile anche con quel nome.</code></ul>
+        </dd>
+    </dl>
+    <h4>Proprietà</h4>
+    <dl>
+        <dt>LastName = $(lastname)</dt>
+        <dd>Funziona, perché i nomi delle proprietà NON distinguono tra maiuscole e minuscole. Imposta la proprietà "LastName" al valore trovato - in questo esempio "Waschl"</dd>
+        <dt>lastname = $(2)</dt>
+        <dd>Imposta la proprietà al contenuto del gruppo 2. Il risultato è lo stesso dell'esempio precedente.</dd>
+        <dt>LastName = $(unknownVar??$(lastname))</dt>
+        <dd>Imposta la proprietà al contenuto del gruppo "lastName" se unknownVar è vuota, altrimenti al contenuto di unknownVar.</dd>
+        <dt>LastName = $(unknownVar?$(lastname):$(firstname))</dt>
+        <dd>Imposta la proprietà al contenuto del gruppo "lastName" se unknownVar è vuota, altrimenti al contenuto del gruppo "firstName".</dd>
+    </dl>
+
+    <h3>Ingressi</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Il percorso del documento, in modo che possa essere indirizzato e trovato.</dd>
+        <dt>textContent<span class="property-type">string</span></dt>
+        <dd>Il contenuto del documento come testo.</dd>
+        <dt>lastMatch<span class="property-type">string</span></dt>
+        <dd>Il risultato dell'ultima ricerca.</dd>
+    </dl>
+
+    <h3>Uscite</h3>
+    <ol class="node-ports">
+        <li ><code>match</code><br/>
+            La ricerca ha trovato una corrispondenza.
+        </li>
+        <li>
+            <code>no match</code><br/>
+            Nessuna corrispondenza. In particolare le modalità "se nessuna corrispondenza" e "in ogni caso" inviano su questa uscita.
+        </li>
+    </ol>
+</script>

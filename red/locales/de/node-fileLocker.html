@@ -1,0 +1,92 @@
+
+<script type="text/html" data-help-name="lock file">
+    <p>Sperrt/entsperrt ein Dokument für die Verarbeitung</p>
+    Die Sperre verhindert, dass dasselbe Dokument mehrfach eine Verarbeitung auslöst.
+    Wird eine PDF-Datei (später in der Kette) per OCR verarbeitet und angereichert, wird sie ersetzt. Das würde einen ungewollten Trigger auslösen.
+    Um das zu vermeiden, wird die Verarbeitung abgebrochen, wenn eine gültige Sperre (Lock-Datei) vorhanden ist.
+    Die Lock-Datei wird im selben Verzeichnis wie die Datei abgelegt, mit der Endung ".lock".<br/>
+    <h3>Details</h3>
+    Der Node kann eine Datei sperren, den Sperrzähler erhöhen oder die Datei entsperren.
+    <ol>
+        <li>Datei sperren<br/>
+            <ul>
+                <li>Ist bereits eine gültige Lock-Datei vorhanden, wird die Verarbeitung abgebrochen.</li>
+                <li>Ist keine Sperre vorhanden, versucht das Modul sie zu setzen - die Nachricht wird über Ausgang 1 gesendet.</li>
+            </ul>
+        </li>
+        <li>Warten, bis die Datei vollständig ist (nur Sperr-Modi)<br/>
+            Neue Dateien werden vom File-Watcher oft gemeldet, während sie noch geschrieben werden (z.B. von einem Scanner oder einer Netzwerkkopie).
+            Ist <i>Stabil warten</i> &gt; 0, setzt der Node zuerst die Sperre und wartet dann, bis sich Größe und Änderungszeit
+            der Datei für diese Anzahl Sekunden nicht mehr geändert haben. Erst dann wird die Nachricht über Ausgang 1 gesendet.
+            Wird die Datei nicht innerhalb von <i>Max. warten</i> Sekunden stabil oder verschwindet sie,
+            wird die Sperre wieder entfernt und die Nachricht über Ausgang 3 gesendet.
+            Der Wert 0 schaltet das Warten ab (Verhalten früherer Versionen).
+        </li>
+        <li>Datei sperren (Zähler erhöhen)<br/>
+            Setzt die Sperre (wenn keine vorhanden ist) oder erhöht den Sperrzähler (wenn bereits eine Sperre vorhanden ist).
+            In jedem Fall wird die Nachricht über Ausgang 2 gesendet.<br/>
+            Um Mehrfach-Trigger durch dieselbe Datei sicher zu verhindern, verwende stattdessen "Datei sperren".
+        </li>
+        <li>Datei entsperren<br/>
+            Ist eine gültige Lock-Datei vorhanden, wird der Sperrzähler verringert.
+            <ul>
+                <li>Erreicht der Sperrzähler 0, wird die Lock-Datei entfernt und die Nachricht über Ausgang 2 gesendet.</li>
+                <li>Ist der Sperrzähler nicht 0, wird keine Nachricht gesendet, die Verarbeitung endet.</li>
+            </ul>
+
+        </li>
+        <li>Datei entsperren (erzwungen)<br/>
+            Wie "Datei entsperren", aber ohne Rücksicht auf den Zähler. Die Sperre wird sofort entfernt.
+        </li>
+
+    </ol>
+
+    <h3>Eingänge</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Der Pfad zum Dokument, so dass es adressiert und gefunden werden kann.</dd>
+    </dl>
+
+    <h3>Ausgänge</h3>
+    <ol class="node-ports">
+        <li >file locked<br/>
+            Die Datei wurde gesperrt. Entweder wurde die Sperre erstmals gesetzt
+            oder der Sperrzähler erfolgreich erhöht.
+        </li>
+        <li >file unlocked<br/>
+            Die Datei wurde entsperrt, die Lock-Datei wurde entfernt.
+        </li>
+        <li >no lock possible<br/>
+            Eine Sperre konnte nicht gesetzt/entfernt werden... Gründe:
+            <dl>
+                <dt>Sperre setzen oder erhöhen</dt>
+                <dd>
+                    <ol>
+                        <li>Beim Setzen der Sperre ist bereits eine Lock-Datei vorhanden.</li>
+                        <li>Beim Setzen der Sperre ist ein I/O-Fehler aufgetreten.</li>
+                        <li>Beim Erhöhen der Sperre ist ein I/O-Fehler aufgetreten.</li>
+                        <li>Beim Entfernen der Sperre ist keine Lock-Datei vorhanden - oder es ist ein I/O-Fehler aufgetreten.</li>
+                    </ol>
+                </dd>
+                <dt>Sperre entfernen</dt>
+                <dd>
+                    <ol>
+                        <li>Beim Entfernen der Sperre ist keine Lock-Datei vorhanden - oder es ist ein I/O-Fehler aufgetreten.</li>
+                    </ol>
+                </dd>
+            </dl>
+            Bei einem I/O-Fehler bitte die Zugriffsrechte des Node-RED-Benutzers prüfen.
+        </li>
+        <li>not in scope<br/>
+            Die Eingangsdatei betrifft diesen Node nicht. Entweder passt der Ereignistyp oder die definierten Dateiendungen nicht.<br/>
+            In diesem Fall unternimmt der Node nichts.
+        </li>
+    </ol>
+    In allen Fällen wird die Nachricht weitergeleitet und enthält:
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Den Namen der Eingangsdatei.</dd>
+    </dl>
+
+
+</script>

@@ -1,0 +1,52 @@
+{
+    "storeAsFile": {
+
+        "Name" : {
+            "label": "Node-Name"
+        },
+
+        "StorageService": {
+            "label": "Speicherort"
+        },
+
+        "Target": {
+            "label": "Ziel",
+            "selectOptions": "Wenn das Ziel existiert...",
+            "option": {
+                "noaction":        "nicht kopieren",
+                "rename":          "umbenennen",
+                "override":        "überschreiben"
+            }
+        },
+
+        "WriteLog": {
+            "label": "Log",
+            "text" : "Diagnose-Log schreiben (am Zielort)."
+        },
+
+        "WriteCopyLog": {
+            "label": "Ablage-Info",
+            "text" : "'_storage.log' im Eingangsverzeichnis aktualisieren."
+        },
+
+        "FilePath": {
+            "label": "Pfadmaske"
+        },
+
+        "FileMask": {
+            "label": "Dateimaske"
+        },
+        "TrimSpaces": {
+            "label": "Leerzeichen",
+            "text" : "überflüssige Leerzeichen in Pfad und Dateiname entfernen"
+        },
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Trace-Modus aktivieren"
+        },
+
+        "Tip":  [
+                    "Pfad und Datei können mit Properties $(xx) angegeben werden"
+                ]
+    }
+}

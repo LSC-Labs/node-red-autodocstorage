@@ -1,0 +1,37 @@
+{
+    "scanPDFText": {
+
+        "Name" : {
+            "label": "Node-Name"
+        },
+
+        "Service": {
+            "label": "Stirling-Dienst"
+        },
+
+        "Operation": {
+            "label": "Vorgang",
+            "selectOptions": "Arbeitsweise",
+            "option": {
+                "replace":      "Quelldatei ersetzen und weiterverarbeiten",
+                "createnew":    "Neue Datei mit OCR erzeugen - Verarbeitung hier beenden.",
+                "textonly":     "Gefundenen Text verarbeiten (Quelle bleibt unverändert)"
+            }
+        },
+
+        "MinLen": {
+            "label": "Min. Länge"
+        },
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Trace-Modus aktivieren"
+        },
+        "Tip":  [
+            "<b>Tipp:</b> <dl>",
+            "<dt> <b>'Gefundenen Text verarbeiten'</b></dt><dd>, wenn du unsicher bist. Die Quelldatei bleibt unverändert.</dd>",
+            "<dt> <b>'Neue Datei mit OCR erzeugen'</b></dt><dd> - erzeugt parallel eine neue Datei mit dem Zusatz '-ocr'. Das löst eine neue Verarbeitung aus.</dd>",
+            "<dt> <b>'Quelldatei ersetzen...'</b></dt><dd> ersetzt die Quelldatei durch die mit OCR angereicherte Version.</dd>",
+            "</dl>"
+        ]
+    }
+}

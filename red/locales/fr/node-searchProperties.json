@@ -1,0 +1,61 @@
+{
+    "searchProperties": {
+
+        "Name" : {
+            "label": "Nom du nœud"
+        },
+
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Activer le mode trace"
+        },
+
+        "Operation": {
+            "label": "Opération"
+        },
+
+        "SelectSource": {
+            "selectOptions": "choisir l'entrée",
+            "option": {
+                "useDocumentText":          "texte du document",
+                "useLastMatchResult":       "dernier résultat",
+                "useFileName":              "nom du fichier source",
+                "useTextProperty":          "propriété texte",
+                "useMessageProperty":       "propriété du message"
+            }
+        },
+
+        "UseProperty" : {
+            "label": "Propriété"
+        },
+        "FirstGroupName" : {
+            "label": "Premier groupe",
+            "text" : "Le premier nom de groupe l'emporte"
+        },
+        "CaseSensitive" : {
+            "label": "Casse",
+            "text" : "Les masques de recherche respectent la casse"
+        },
+
+        "SearchMode": {
+            "selectOptions": "mode de recherche",
+            "option": {
+                "firstMatch":         "première correspondance",
+                "allMatches":         "toutes les correspondances",
+                "atLeastOne":         "au moins une correspondance",
+                "noMatch"   :         "si aucune correspondance",
+                "anyCase"   :         "dans tous les cas (correspondance ou non)"
+            }
+        },
+        "SearchMaskHeader": {
+            "label": "Masque(s) de recherche (expression régulière)"
+        },
+
+        "Tip": [
+            "<b>Astuces :</b> Utilisez [\\S\\s]* au lieu de .* pour rechercher sur plusieurs lignes (ignore les caractères \\r\\n).",
+            "Vous pouvez nommer un groupe avec (?&lt;nomgroupe&gt;...) dans un masque de recherche,",
+            "et utiliser $(1..n) ou $(nomgroupe) pour y accéder par numéro ou par nom lors de la définition de la propriété.<br/>",
+            "Le résultat (global) de la recherche est disponible dans le groupe $(0)."
+            ]
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "StirlingService": {
+        "Name" : {
+            "label": "Node-Name"
+        },
+
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Trace-Modus aktivieren"
+        },
+
+        "ApiKey" : {
+            "label": "API-Key"
+        },
+
+        "Address" : {
+            "label": "Adresse"
+        },
+
+        "Tip":  [
+                    "<b>Tipp:</b> Web-Adresse des Stirling-Dienstes, optional mit Portnummer.<br/>",
+                    "<code>http(s)://servername(.dom):[port]</code>"
+                ]
+    }
+}

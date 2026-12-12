@@ -1,0 +1,62 @@
+{
+    "fileLocker": {
+        "Name" : {
+            "label": "Node-Name"
+        },
+        "LockMode": {
+            "label": "Sperrmodus",
+            "selectOptions": "Sperrmodi",
+            "option": {
+                "setLock":          "Datei für die Verarbeitung sperren",
+                "incrementLock":    "Datei sperren (Zähler erhöhen)",
+                "removeLock":       "Datei entsperren (Zähler verringern/Sperre entfernen)",
+                "removeLockForce":  "Datei entsperren (erzwungen)"
+            },
+            "Tip":  [
+                        "<b>Endungen</b>: ",
+                        "Erwartet wird eine Liste der Dateiendungen, die verarbeitet werden sollen.",
+                        "Der Platzhalter '*' steht für alle Endungen.<br/>",
+                        "Groß-/Kleinschreibung wird bei den Endungen NICHT beachtet!",
+                        "Beispiel: 'pdf;txt;...'"
+                    ]
+        },
+
+        "RemoveMode" : {
+            "Tip":
+                [
+                    "<b>Option Entfernen</b>: ",
+                    "Diese Option mit Vorsicht verwenden - sie löscht die Eingangsdatei,",
+                    "auch wenn keine Sperre gesetzt oder erhöht werden konnte!"
+                ]
+            },
+
+        "FilterMasks": {
+            "label": "Endungen"
+        },
+
+        "StableTime": {
+            "label": "Stabil warten",
+            "text":  "Sekunden ohne Änderung vor der Verarbeitung (0 = nicht warten)"
+        },
+
+        "MaxWaitTime": {
+            "label": "Max. warten",
+            "text":  "Sekunden, danach aufgeben (Ausgang 3)"
+        },
+
+        "ChangeEvents": {
+            "label": "Änderungen",
+            "selectOptions": "Änderungen",
+            "option": {
+                "allChangeEvents": "alle Dateiänderungen",
+                "updateChangeEvent": "neue / geänderte Dateien",
+                "removeChangeEvent": "entfernte / gelöschte Dateien"
+            }
+        },
+
+        "RemoveWhenUnlocked": {
+            "label":    "Entfernen",
+            "text" :    "Eingangsdatei entfernen, wenn keine Sperre vorhanden ist."
+        }
+    }
+}

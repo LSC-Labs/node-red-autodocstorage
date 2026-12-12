@@ -1,0 +1,40 @@
+
+<script type="text/html" data-help-name="auto props">
+    <p>Définit des propriétés de document connues</p>
+    Le module définit quelques propriétés connues du document référencé par msg.payload.
+    <ol>
+        <li><code>file.Name</code>
+            Le nom du fichier</li>
+        <li><code>file.Path</code>
+            Le chemin du fichier</li>
+        <li><code>file.Ext</code>
+            L'extension du fichier</li>
+        <li><code>doc.Language</code>
+            [optionnel] La langue du document.</li>
+        <li><code>doc.date</code>
+            La date trouvée dans le document, au format ISO</li>
+        <li><code>doc.day</code>
+            Le jour de $(doc.date)</li>
+        <li><code>doc.month</code>
+            Le mois de $(doc.date)</li>
+        <li><code>doc.year</code>
+            L'année de $(doc.date)</li>
+    </ol>
+    <h3>Détails</h3>
+    Si le document contient une date reconnaissable, le module tente de la détecter
+    et définit, selon le format de date, la date et la langue dans la liste des propriétés du document.
+    <br/>
+    Les informations sur le fichier sont toujours définies, celles sur le document seulement si le texte OCR a déjà été extrait.
+    <br/>
+    Astuce : si vous savez qu'il s'agit d'une autre langue,
+    vous pouvez « basculer » les propriétés avec le module « search props » (!)
+    <dl>
+        <dt>ENU</dt>
+        <dd>mm/dd/yyyy donne la langue « ENU ».</dd>
+        <dt>DEU</dt>
+        <dd>dd.mm.yyyy donne la langue « DEU ».</dd>
+        <dt>ISO</dt>
+        <dd>yyyy-mm-dd : AUCUNE langue n'est définie (!), seulement les informations de date.</dd>
+    </dl>
+
+</script>

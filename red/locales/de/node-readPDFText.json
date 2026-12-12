@@ -1,0 +1,22 @@
+{
+    "readPDFText": {
+        "Name" : {
+            "label": "Node-Name"
+        },
+        "Service": {
+            "label": "Stirling-Dienst"
+        },
+        "MinLen": {
+            "label": "Min. Länge"
+        },
+         "TraceMode": {
+            "label": "Trace",
+            "text" : "Trace-Modus aktivieren"
+        },
+        "Tip":  [
+            "<b>Tipp:</b> ",
+            "Alle Zeichen im Bereich müssen gültig sein ( > 0x7 )."
+        ]
+
+    }
+}

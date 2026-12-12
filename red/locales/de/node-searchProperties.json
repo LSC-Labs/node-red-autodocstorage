@@ -1,0 +1,61 @@
+{
+    "searchProperties": {
+
+        "Name" : {
+            "label": "Node-Name"
+        },
+
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Trace-Modus aktivieren"
+        },
+
+        "Operation": {
+            "label": "Vorgang"
+        },
+
+        "SelectSource": {
+            "selectOptions": "Eingabe wählen",
+            "option": {
+                "useDocumentText":          "Dokumenttext",
+                "useLastMatchResult":       "letztes Suchergebnis",
+                "useFileName":              "Name der Quelldatei",
+                "useTextProperty":          "Text-Property",
+                "useMessageProperty":       "Nachrichten-Property"
+            }
+        },
+
+        "UseProperty" : {
+            "label": "Property"
+        },
+        "FirstGroupName" : {
+            "label": "Erste Gruppe",
+            "text" : "Erster Gruppenname gewinnt"
+        },
+        "CaseSensitive" : {
+            "label": "Schreibweise",
+            "text" : "Suchmasken beachten Groß-/Kleinschreibung"
+        },
+
+        "SearchMode": {
+            "selectOptions": "Suchmodus",
+            "option": {
+                "firstMatch":         "erster Treffer",
+                "allMatches":         "alle Treffer",
+                "atLeastOne":         "mindestens ein Treffer",
+                "noMatch"   :         "wenn kein Treffer",
+                "anyCase"   :         "in jedem Fall (Treffer oder nicht)"
+            }
+        },
+        "SearchMaskHeader": {
+            "label": "Suchmaske(n) (regulärer Ausdruck)"
+        },
+
+        "Tip": [
+            "<b>Tipps:</b> Verwende [\\S\\s]* statt .*, um über mehrere Zeilen zu suchen (überspringt die \\r\\n-Zeichen).",
+            "Eine Gruppe kann in der Suchmaske mit (?&lt;gruppenname&gt;...) benannt werden",
+            "und beim Setzen der Property über $(1..n) oder $(gruppenname) per Nummer oder Name angesprochen werden.<br/>",
+            "Das (gesamte) Ergebnis der Suche steht in der Gruppe $(0) zur Verfügung."
+            ]
+    }
+}

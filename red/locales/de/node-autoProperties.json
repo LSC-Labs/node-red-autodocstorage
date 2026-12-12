@@ -1,0 +1,9 @@
+{
+    "autoProperties": {
+        "Name" : {
+            "label": "Node-Name"
+        },
+
+        "Tip":  "<b>Tipp:</b> Sprache und Datum im Dokument können erkannt werden."
+    }
+}

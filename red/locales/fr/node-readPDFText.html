@@ -1,0 +1,40 @@
+
+<script type="text/html" data-help-name="read pdf text">
+    <p>Lit le texte intégré d'un document PDF.</p>
+    Si le PDF contient du texte, ce module l'extrait afin qu'il puisse être analysé
+    par le module « search props ». S'il n'y a pas de texte, utilisez plutôt le nœud <code>ocr scan</code>.
+    <p>
+        Prérequis : service Stirling disponible.
+    </p>
+    <h3>Options</h3>
+    <dl>
+        <dt>Service Stirling</dt>
+        <dd>Configurez ici le service Stirling.</dd>
+        <br/>
+
+        <dt>Long. min.</dt>
+        <dd>Quantité minimale de texte dans le document (20 caractères par défaut)<br/>
+        Si moins de caractères sont trouvés, le document est traité comme « aucun texte disponible »</dd>
+    </dl>
+
+    <h3>Entrée</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Le chemin du document, de façon à pouvoir l'adresser et le trouver.</dd>
+    </dl>
+    <h3>Enrichissement du message</h3>
+    <dl class="message-properties">
+        <dt>textContent<span class="property-type">string</span></dt>
+        <dd>Le contenu du document sous forme de texte.</dd>
+    </dl>
+    <h3>Sorties</h3>
+    <ol class="node-ports">
+        <li ><code>doc with text</code><br/>
+            Le texte est disponible.
+        </li>
+        <li>
+            <code>no text found</code><br/>
+            Aucun texte, ou pas assez de texte, trouvé.
+        </li>
+    </ol>
+</script>

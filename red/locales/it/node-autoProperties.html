@@ -1,0 +1,40 @@
+
+<script type="text/html" data-help-name="auto props">
+    <p>Imposta proprietà note del documento</p>
+    Il modulo imposta alcune proprietà note del documento a cui fa riferimento msg.payload.
+    <ol>
+        <li><code>file.Name</code>
+            Il nome del file</li>
+        <li><code>file.Path</code>
+            Il percorso del file</li>
+        <li><code>file.Ext</code>
+            L'estensione del file</li>
+        <li><code>doc.Language</code>
+            [opzionale] La lingua del documento.</li>
+        <li><code>doc.date</code>
+            La data trovata nel documento, in formato ISO</li>
+        <li><code>doc.day</code>
+            Il giorno di $(doc.date)</li>
+        <li><code>doc.month</code>
+            Il mese di $(doc.date)</li>
+        <li><code>doc.year</code>
+            L'anno di $(doc.date)</li>
+    </ol>
+    <h3>Dettagli</h3>
+    Se il documento contiene una data riconoscibile, il modulo tenta di rilevarla
+    e imposta, in base al formato della data, data e lingua nell'elenco delle proprietà del documento.
+    <br/>
+    Le informazioni sul file vengono sempre impostate, quelle sul documento solo se il testo OCR è già stato estratto.
+    <br/>
+    Suggerimento: se si sa che si tratta di un'altra lingua,
+    è possibile "cambiare" le proprietà con il modulo "search props" (!)
+    <dl>
+        <dt>ENU</dt>
+        <dd>mm/dd/yyyy produce la lingua "ENU".</dd>
+        <dt>DEU</dt>
+        <dd>dd.mm.yyyy produce la lingua "DEU".</dd>
+        <dt>ISO</dt>
+        <dd>yyyy-mm-dd: NON viene impostata alcuna lingua (!), ma solo le informazioni sulla data.</dd>
+    </dl>
+
+</script>

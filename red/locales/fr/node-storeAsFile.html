@@ -1,0 +1,40 @@
+
+<script type="text/html" data-help-name="store file">
+    <p>Enregistre le fichier dans le système de fichiers.</p>
+    Le document est enregistré à l'emplacement défini.
+    Le chemin dépend de l'emplacement de stockage. Pour un stockage de fichiers,
+    le chemin est composé de l'adresse de l'emplacement de stockage et du masque de chemin de ce nœud.
+    <code>Emplacement.Chemin + Masque de chemin du nœud</code>.
+    Les séparateurs de chemin peuvent être '/' ou '\'.
+
+    <h3>Entrées</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Le chemin du document source, de façon à pouvoir l'adresser et le trouver.</dd>
+    </dl>
+
+    <h3>Options de cible</h3>
+    <dl>
+        <dt>écraser</dt>
+        <dd>Si le fichier existe déjà, il est écrasé et remplacé.</dd>
+        <dt>renommer</dt>
+        <dd>Si le fichier existe déjà, un index est ajouté et il est enregistré comme nouveau fichier (par défaut)</dd>
+        <dt>ne pas copier</dt>
+        <dd>Le fichier n'est pas copié si la cible existe. Le message est envoyé sur la sortie 2</dd>
+    </dl>
+
+    <h3>Supprimer les espaces superflus</h3>
+    <p>Si l'option est activée (par défaut), le chemin et le nom de fichier sont nettoyés une fois toutes les propriétés substituées :
+    les espaces multiples sont réduits à un seul, et les espaces en début et en fin sont supprimés
+    dans chaque segment du chemin, dans le nom du fichier et devant l'extension.
+    Exemple : <code>" Facture  2026-12-12 .pdf"</code> devient <code>"Facture 2026-12-12.pdf"</code>.</p>
+
+    <h3>Sorties</h3>
+    <ol class="node-ports">
+        <li ><code>file stored</code> : Le fichier a été enregistré avec succès.</li>
+        <li ><code>store error</code> : Le fichier existe et le mode était « ne pas copier », ou une erreur d'E/S s'est produite
+            lors de l'écriture vers la cible.
+        </li>
+    </ol>
+
+</script>

@@ -1,0 +1,92 @@
+
+<script type="text/html" data-help-name="lock file">
+    <p>Blocca/sblocca un documento per l'elaborazione</p>
+    Il blocco evita che lo stesso documento avvii più elaborazioni.
+    Se un file PDF viene elaborato con OCR e arricchito (più avanti nella catena), viene sostituito: ciò provocherebbe un avvio indesiderato.
+    Per evitarlo, l'elaborazione si interrompe se è presente un blocco valido (file di blocco).
+    Il file di blocco viene salvato nella stessa posizione del file, con estensione ".lock".<br/>
+    <h3>Dettagli</h3>
+    Il nodo può bloccare un file, incrementare il blocco o sbloccare il file.
+    <ol>
+        <li>Blocca il file<br/>
+            <ul>
+                <li>Se esiste già un file di blocco valido, l'elaborazione si interrompe.</li>
+                <li>Se non c'è alcun blocco, il modulo tenta di impostarlo - il messaggio viene inviato sull'uscita 1.</li>
+            </ul>
+        </li>
+        <li>Attendi che il file sia completo (solo modalità di blocco)<br/>
+            I nuovi file vengono spesso segnalati dal watcher mentre sono ancora in scrittura (ad es. da uno scanner o da una copia di rete).
+            Se <i>Attesa stabile</i> è &gt; 0, il nodo imposta prima il blocco e poi attende che dimensione e data di modifica
+            del file non cambino per questo numero di secondi. Solo allora il messaggio viene inviato sull'uscita 1.
+            Se il file non diventa stabile entro <i>Attesa max.</i> secondi, oppure scompare,
+            il blocco viene rimosso e il messaggio viene inviato sull'uscita 3.
+            Il valore 0 disattiva l'attesa (comportamento delle versioni precedenti).
+        </li>
+        <li>Blocca il file (incrementa)<br/>
+            Imposta il blocco (se non presente) o incrementa il contatore di blocco (se già presente).
+            In ogni caso il messaggio viene inviato sull'uscita 2.<br/>
+            Per evitare con certezza avvii multipli dallo stesso file, usa invece "Blocca il file".
+        </li>
+        <li>Sblocca il file<br/>
+            Se è presente un file di blocco valido, il contatore di blocco viene decrementato.
+            <ul>
+                <li>Se il contatore arriva a 0, il file di blocco viene rimosso e il messaggio viene inviato sull'uscita 2.</li>
+                <li>Se il contatore non è 0, non viene inviato alcun messaggio e l'elaborazione si interrompe.</li>
+            </ul>
+
+        </li>
+        <li>Sblocca il file (forzato)<br/>
+            Come "Sblocca il file", ma senza considerare il contatore. Il blocco viene rimosso immediatamente.
+        </li>
+
+    </ol>
+
+    <h3>Ingressi</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Il percorso del documento, in modo che possa essere indirizzato e trovato.</dd>
+    </dl>
+
+    <h3>Uscite</h3>
+    <ol class="node-ports">
+        <li >file locked<br/>
+            Il file è stato bloccato, impostando il blocco per la prima volta
+            oppure incrementando il blocco con successo.
+        </li>
+        <li >file unlocked<br/>
+            Il file è stato sbloccato, il file di blocco è stato rimosso.
+        </li>
+        <li >no lock possible<br/>
+            Non è stato possibile impostare/rimuovere il blocco... Motivi:
+            <dl>
+                <dt>Impostazione o incremento del blocco</dt>
+                <dd>
+                    <ol>
+                        <li>Durante l'impostazione del blocco esiste già un file di blocco.</li>
+                        <li>Durante l'impostazione del blocco si è verificato un errore di I/O.</li>
+                        <li>Durante l'incremento del blocco si è verificato un errore di I/O.</li>
+                        <li>Durante la rimozione del blocco non esiste alcun file di blocco - oppure si è verificato un errore di I/O.</li>
+                    </ol>
+                </dd>
+                <dt>Rimozione del blocco</dt>
+                <dd>
+                    <ol>
+                        <li>Durante la rimozione del blocco non esiste alcun file di blocco - oppure si è verificato un errore di I/O.</li>
+                    </ol>
+                </dd>
+            </dl>
+            In caso di errore di I/O, verifica i permessi di accesso dell'utente Node-RED.
+        </li>
+        <li>not in scope<br/>
+            Il file di ingresso non riguarda questo nodo: il tipo di evento o le estensioni definite non corrispondono.<br/>
+            In questo caso il nodo non esegue alcuna azione.
+        </li>
+    </ol>
+    In tutti i casi il messaggio viene inoltrato e contiene:
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Il nome del file di ingresso.</dd>
+    </dl>
+
+
+</script>

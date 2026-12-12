@@ -1,0 +1,22 @@
+{
+    "readPDFText": {
+        "Name" : {
+            "label": "Nome del nodo"
+        },
+        "Service": {
+            "label": "Servizio Stirling"
+        },
+        "MinLen": {
+            "label": "Lungh. min."
+        },
+         "TraceMode": {
+            "label": "Trace",
+            "text" : "Attiva modalità trace"
+        },
+        "Tip":  [
+            "<b>Suggerimento:</b> ",
+            "Tutti i caratteri dell'intervallo devono essere validi ( > 0x7 )."
+        ]
+
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "buildPicToPDF": {
+        "autoRotate": {
+            "label": "Correction",
+            "text": "Rotation automatique de l'image"
+        },
+        "fitMode": {
+            "label" : "Ajustement",
+            "title" : "Choisir l'ajustement de l'image",
+            "fillPage"           : "Remplir la page",
+            "fitPageToImage"     : "Adapter la page à l'image",
+            "maintainAspectRatio": "Conserver les proportions"
+        },
+        "colorOption": {
+            "label" : "Couleur",
+            "title" : "Choisir le traitement des couleurs",
+            "color"         : "Couleur",
+            "greyscale"     : "Niveaux de gris",
+            "blackwhite"    : "Noir / Blanc"
+        },
+        "existOption": {
+            "label" : "Cible",
+            "title" : "Choisir le comportement si le document cible existe",
+            "override"   : "Écraser le fichier existant",
+            "rename"     : "Générer un nom unique",
+            "noaction"   : "Ne rien faire - arrêter"
+        },
+
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Activer le mode trace"
+        },
+
+        "tip": {
+            "minLength": [
+                          "<b>Astuce :</b> Nombre minimal de caractères pour que le résultat soit valide.<br/>",
+                          "Si le résultat contient moins de caractères, le document est considéré comme sans contenu."
+                        ]
+
+        }
+    }
+}

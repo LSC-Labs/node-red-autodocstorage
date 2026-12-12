@@ -1,5 +1,5 @@
 {
-    "StirlingService": {
+    "StorageLocation": {
         "Tip": [
                 "<b>Tip:</b>Properties wil be substituted before msg properties."
                ]

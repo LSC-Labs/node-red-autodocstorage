@@ -1,0 +1,52 @@
+{
+    "storeAsFile": {
+
+        "Name" : {
+            "label": "Nome del nodo"
+        },
+
+        "StorageService": {
+            "label": "Posizione"
+        },
+
+        "Target": {
+            "label": "Destinazione",
+            "selectOptions": "Se la destinazione esiste...",
+            "option": {
+                "noaction":        "non copiare",
+                "rename":          "rinomina",
+                "override":        "sovrascrivi"
+            }
+        },
+
+        "WriteLog": {
+            "label": "Log",
+            "text" : "scrivi il log di diagnostica (nella destinazione)."
+        },
+
+        "WriteCopyLog": {
+            "label": "Info archivio",
+            "text" : "aggiorna '_storage.log' nella cartella di deposito."
+        },
+
+        "FilePath": {
+            "label": "Maschera percorso"
+        },
+
+        "FileMask": {
+            "label": "Maschera file"
+        },
+        "TrimSpaces": {
+            "label": "Spazi",
+            "text" : "rimuovi gli spazi superflui da percorso e nome del file"
+        },
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Attiva modalità trace"
+        },
+
+        "Tip":  [
+                    "Specifica percorso e file usando le proprietà $(xx)"
+                ]
+    }
+}

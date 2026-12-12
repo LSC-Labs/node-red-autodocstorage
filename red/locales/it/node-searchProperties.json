@@ -1,0 +1,61 @@
+{
+    "searchProperties": {
+
+        "Name" : {
+            "label": "Nome del nodo"
+        },
+
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Attiva modalità trace"
+        },
+
+        "Operation": {
+            "label": "Operazione"
+        },
+
+        "SelectSource": {
+            "selectOptions": "scegli l'ingresso",
+            "option": {
+                "useDocumentText":          "testo del documento",
+                "useLastMatchResult":       "ultimo risultato",
+                "useFileName":              "nome del file sorgente",
+                "useTextProperty":          "proprietà di testo",
+                "useMessageProperty":       "proprietà del messaggio"
+            }
+        },
+
+        "UseProperty" : {
+            "label": "Proprietà"
+        },
+        "FirstGroupName" : {
+            "label": "Primo gruppo",
+            "text" : "Prevale il primo nome di gruppo"
+        },
+        "CaseSensitive" : {
+            "label": "Maiuscole",
+            "text" : "Le maschere di ricerca distinguono maiuscole e minuscole"
+        },
+
+        "SearchMode": {
+            "selectOptions": "modalità di ricerca",
+            "option": {
+                "firstMatch":         "prima corrispondenza",
+                "allMatches":         "tutte le corrispondenze",
+                "atLeastOne":         "almeno una corrispondenza",
+                "noMatch"   :         "se nessuna corrispondenza",
+                "anyCase"   :         "in ogni caso (corrispondenza o no)"
+            }
+        },
+        "SearchMaskHeader": {
+            "label": "Maschera/e di ricerca (espressione regolare)"
+        },
+
+        "Tip": [
+            "<b>Suggerimenti:</b> Usa [\\S\\s]* invece di .* per cercare su più righe (salta i caratteri \\r\\n).",
+            "Puoi dare un nome a un gruppo con (?&lt;nomegruppo&gt;...) in una maschera di ricerca",
+            "e usare $(1..n) o $(nomegruppo) per indirizzarlo per numero o per nome quando imposti la proprietà.<br/>",
+            "Il risultato (complessivo) della ricerca è disponibile nel gruppo $(0)."
+            ]
+    }
+}

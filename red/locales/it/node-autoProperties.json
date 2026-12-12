@@ -1,0 +1,9 @@
+{
+    "autoProperties": {
+        "Name" : {
+            "label": "Nome del nodo"
+        },
+
+        "Tip":  "<b>Suggerimento:</b> La lingua e la data del documento possono essere rilevate."
+    }
+}

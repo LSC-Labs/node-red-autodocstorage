@@ -1,0 +1,95 @@
+
+<script type="text/html" data-help-name="search props">
+    <p>Sucht mit regulären Ausdrücken nach Properties, die gesetzt werden sollen.</p>
+    Quelle der Suche kann der Textinhalt, der Dateiname oder das Ergebnis der letzten Suche sein.
+    <br/>
+    Das Modul unterstützt die Standard-Gruppendefinition regulärer Ausdrücke und die Erweiterung
+    für benannte Gruppen "(?&lt;gruppenname&gt;regex)". Mit Gruppen wird der Inhalt der Property abhängig vom Textinhalt festgelegt.<br/>
+    <code>Tipp</code> Da Properties ersetzt werden, können bereits definierte Properties erweitert oder neu definiert werden.
+    Zum Beispiel <code>Topic = "$(Topic)-geheim"</code>. Außerdem kann bei der Definition des Werts eine einfache Wenn-Dann-Sonst-Logik verwendet werden (siehe Beispiele unten)
+
+    <h3>Optionen</h3>
+    <h4>Vorgang</h4>
+    Legt Eingabe und Modus der Suche fest.
+    Bei Erfolg werden die Properties gesetzt und das letzte Suchergebnis an das msg-Objekt angehängt.
+    <h5>Eingabe</h5>
+    <ul>
+        <li><code>Dokumenttext</code><br/>
+            Durchsucht den gesamten Text des Dokuments.
+        </li>
+        <li><code>letztes Suchergebnis</code><br/>
+            Verwendet das letzte Ergebnis des vorherigen "search props"-Nodes, um die Suche einzugrenzen.
+        </li>
+        <li><code>Name der Quelldatei</code><br/>
+            Durchsucht den Namen der Quelldatei (msg.payload).
+        </li>
+    </ul>
+    <h5>Modus</h5>
+    <ul>
+        <li><code>alle Treffer</code><br/>
+            Alle Suchmasken werden verarbeitet. Nur wenn alle treffen, werden die Properties gesetzt.
+        </li>
+        <li><code>erster Treffer</code><br/>
+            Beim ersten Treffer einer Suche endet die Verarbeitung.
+        </li>
+        <li><code>mindestens ein Treffer</code><br/>
+            Alle Suchmasken werden verarbeitet, mindestens eine muss treffen.
+        </li>
+        <li><code>wenn kein Treffer</code><br/>
+            Trifft keine Suchmaske, wird der Property-Bereich verarbeitet und die Nachricht über Ausgang 2 gesendet.
+            Gibt es einen Treffer, wird der Property-Bereich <b>NICHT</b> verarbeitet
+            und die Nachricht über Ausgang 1 gesendet.
+        </li>
+        <li><code>in jedem Fall</code><br/>
+            Mit oder ohne Treffer wird der Property-Bereich verarbeitet. Je nachdem, ob es einen Treffer gab,
+            wird die Nachricht über Ausgang 1 oder 2 gesendet.
+        </li>
+    </ul>
+    Alle Treffer werden Teil des "letzten Suchergebnisses" und in der Nachrichten-Property "lastMatchContent" gespeichert.
+    <h4>Erste Gruppe</h4>
+    Wird in den Suchmasken derselbe Gruppenname verwendet, gewinnt normalerweise der letzte Treffer.<br/>
+    Ist diese Option gesetzt, bleibt der erste Treffer erhalten und wird von weiteren Treffern NICHT ersetzt.
+    <h3>Beispiele</h3>
+    <h4>Suchmasken</h4>
+    <dl>
+        <dt>(Jo).(?&lt;LastName&gt;Waschl)</dt>
+        <dd>Sucht nach dem Namen "Jo Waschl". Die Gruppen werden gesetzt:
+            <ul><code>$(0) = "Jo Waschl" - der gefundene Text.</code></ul>
+            <ul><code>$(1) = "Jo" - die erste Gruppe.</code></ul>
+            <ul><code>$(2) = "Waschl" - die zweite Gruppe.</code></ul>
+            <ul><code>$(LastName) = "Waschl" - da die Gruppe benannt ist, ist sie auch unter ihrem Namen verfügbar.</code></ul>
+        </dd>
+    </dl>
+    <h4>Properties</h4>
+    <dl>
+        <dt>LastName = $(lastname)</dt>
+        <dd>Funktioniert, da bei Property-Namen die Groß-/Kleinschreibung NICHT beachtet wird. Setzt die Property "LastName" auf den gefundenen Wert - in diesem Beispiel "Waschl"</dd>
+        <dt>lastname = $(2)</dt>
+        <dd>Setzt die Property auf den Inhalt von Gruppe 2. Das Ergebnis ist dasselbe wie im Beispiel oben.</dd>
+        <dt>LastName = $(unknownVar??$(lastname))</dt>
+        <dd>Setzt die Property auf den Inhalt der Gruppe "lastName", wenn unknownVar leer ist, sonst auf den Inhalt von unknownVar.</dd>
+        <dt>LastName = $(unknownVar?$(lastname):$(firstname))</dt>
+        <dd>Setzt die Property auf den Inhalt der Gruppe "lastName", wenn unknownVar leer ist, sonst auf den Inhalt der Gruppe "firstName".</dd>
+    </dl>
+
+    <h3>Eingänge</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>Der Pfad zum Dokument, so dass es adressiert und gefunden werden kann.</dd>
+        <dt>textContent<span class="property-type">string</span></dt>
+        <dd>Der Inhalt des Dokuments als Text.</dd>
+        <dt>lastMatch<span class="property-type">string</span></dt>
+        <dd>Das letzte Suchergebnis.</dd>
+    </dl>
+
+    <h3>Ausgänge</h3>
+    <ol class="node-ports">
+        <li ><code>match</code><br/>
+            Die Suche hat einen Treffer.
+        </li>
+        <li>
+            <code>no match</code><br/>
+            Kein Treffer. Insbesondere die Modi "wenn kein Treffer" und "in jedem Fall" senden über diesen Ausgang.
+        </li>
+    </ol>
+</script>

@@ -1,0 +1,52 @@
+{
+    "storeAsFile": {
+
+        "Name" : {
+            "label": "Nom du nœud"
+        },
+
+        "StorageService": {
+            "label": "Emplacement"
+        },
+
+        "Target": {
+            "label": "Cible",
+            "selectOptions": "Si la cible existe...",
+            "option": {
+                "noaction":        "ne pas copier",
+                "rename":          "renommer",
+                "override":        "écraser"
+            }
+        },
+
+        "WriteLog": {
+            "label": "Journal",
+            "text" : "écrire le journal de diagnostic (à l'emplacement cible)."
+        },
+
+        "WriteCopyLog": {
+            "label": "Info stockage",
+            "text" : "mettre à jour '_storage.log' dans le dossier de dépôt."
+        },
+
+        "FilePath": {
+            "label": "Masque chemin"
+        },
+
+        "FileMask": {
+            "label": "Masque fichier"
+        },
+        "TrimSpaces": {
+            "label": "Espaces",
+            "text" : "supprimer les espaces superflus du chemin et du nom de fichier"
+        },
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Activer le mode trace"
+        },
+
+        "Tip":  [
+                    "Indiquez le chemin et le fichier à l'aide des propriétés $(xx)"
+                ]
+    }
+}

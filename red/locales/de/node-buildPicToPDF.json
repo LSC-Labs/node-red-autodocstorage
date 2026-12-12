@@ -1,0 +1,42 @@
+{
+    "buildPicToPDF": {
+        "autoRotate": {
+            "label": "Korrektur",
+            "text": "Bild automatisch drehen"
+        },
+        "fitMode": {
+            "label" : "Einpassen",
+            "title" : "Art der Bildeinpassung wählen",
+            "fillPage"           : "Seite füllen",
+            "fitPageToImage"     : "Seite an Bild anpassen",
+            "maintainAspectRatio": "Seitenverhältnis beibehalten"
+        },
+        "colorOption": {
+            "label" : "Farbe",
+            "title" : "Farbbehandlung wählen",
+            "color"         : "Farbe",
+            "greyscale"     : "Graustufen",
+            "blackwhite"    : "Schwarz / Weiß"
+        },
+        "existOption": {
+            "label" : "Ziel",
+            "title" : "Verhalten wählen, wenn das Zieldokument existiert",
+            "override"   : "Vorhandene Datei überschreiben",
+            "rename"     : "Eindeutigen Namen erzeugen",
+            "noaction"   : "Nichts tun - abbrechen"
+        },
+
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Trace-Modus aktivieren"
+        },
+
+        "tip": {
+            "minLength": [
+                          "<b>Tipp:</b> Mindestanzahl an Zeichen, damit das Ergebnis gültig ist.<br/>",
+                          "Enthält das Ergebnis weniger Zeichen, gilt das Dokument als ohne Inhalt."
+                        ]
+
+        }
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "fileLocker": {
+        "Name" : {
+            "label": "Nom du nœud"
+        },
+        "LockMode": {
+            "label": "Mode de verrou",
+            "selectOptions": "Modes de verrouillage",
+            "option": {
+                "setLock":          "Verrouiller le fichier pour le traitement",
+                "incrementLock":    "Verrouiller le fichier (incrémenter le compteur)",
+                "removeLock":       "Déverrouiller le fichier (décrémenter/supprimer le verrou)",
+                "removeLockForce":  "Déverrouiller le fichier (forcé)"
+            },
+            "Tip":  [
+                        "<b>Extensions</b> : ",
+                        "Une liste des extensions de fichier à traiter est attendue.",
+                        "Le joker '*' peut être utilisé pour toutes les extensions.<br/>",
+                        "La vérification des extensions NE tient PAS compte de la casse !",
+                        "Exemple : 'pdf;txt;...'"
+                    ]
+        },
+
+        "RemoveMode" : {
+            "Tip":
+                [
+                    "<b>Option Supprimer</b> : ",
+                    "Utilisez cette option avec prudence - elle supprime le fichier d'entrée,",
+                    "même si aucun verrou n'a pu être posé ou incrémenté !"
+                ]
+            },
+
+        "FilterMasks": {
+            "label": "Extensions"
+        },
+
+        "StableTime": {
+            "label": "Attente stable",
+            "text":  "secondes sans modification avant le traitement (0 = pas d'attente)"
+        },
+
+        "MaxWaitTime": {
+            "label": "Attente max.",
+            "text":  "secondes, puis abandon (sortie 3)"
+        },
+
+        "ChangeEvents": {
+            "label": "Modifications",
+            "selectOptions": "Modifications",
+            "option": {
+                "allChangeEvents": "toutes les modifications",
+                "updateChangeEvent": "fichiers nouveaux / modifiés",
+                "removeChangeEvent": "fichiers retirés / supprimés"
+            }
+        },
+
+        "RemoveWhenUnlocked": {
+            "label":    "Supprimer",
+            "text" :    "Supprimer le fichier d'entrée si aucun verrou n'est en place."
+        }
+    }
+}

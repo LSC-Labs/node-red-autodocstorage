@@ -1,0 +1,37 @@
+{
+    "scanPDFText": {
+
+        "Name" : {
+            "label": "Nom du nœud"
+        },
+
+        "Service": {
+            "label": "Service Stirling"
+        },
+
+        "Operation": {
+            "label": "Opération",
+            "selectOptions": "mode de fonctionnement",
+            "option": {
+                "replace":      "Remplacer le fichier source et poursuivre le traitement",
+                "createnew":    "Créer un nouveau fichier avec OCR - arrêter le traitement ici.",
+                "textonly":     "Traiter le texte trouvé (source inchangée)"
+            }
+        },
+
+        "MinLen": {
+            "label": "Long. min."
+        },
+        "TraceMode": {
+            "label": "Trace",
+            "text" : "Activer le mode trace"
+        },
+        "Tip":  [
+            "<b>Astuce :</b> <dl>",
+            "<dt> <b>« Traiter le texte trouvé »</b></dt><dd>, en cas de doute. Le fichier source reste intact.</dd>",
+            "<dt> <b>« Créer un nouveau fichier avec OCR »</b></dt><dd> - crée en parallèle un nouveau fichier avec le suffixe '-ocr'. Cela déclenche un nouveau traitement.</dd>",
+            "<dt> <b>« Remplacer le fichier source... »</b></dt><dd> remplace le fichier source par la version enrichie par OCR.</dd>",
+            "</dl>"
+        ]
+    }
+}
