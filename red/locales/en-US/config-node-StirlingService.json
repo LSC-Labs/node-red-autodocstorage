@@ -9,6 +9,10 @@
             "text" : "Enable trace mode"
         },
 
+        "ApiKey" : {
+            "label": "API Key"
+        },
+
         "Address" : {
             "label": "Address"
         },

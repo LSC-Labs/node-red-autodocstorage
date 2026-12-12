@@ -48,11 +48,17 @@ export class CStirlingService {
     ServiceAddress;
     StartTime:number|undefined;
     ContextLog?:IContextLog;
+    /** API key of a Stirling user (Settings -> API Keys), needed since login is enabled (Stirling >= 1.x / 3.x) */
+    ApiKey?:string;
     /**
-     *
+     * @param strAddress   address of the service, i.e. http://server:8080
+     * @param bTraceMode   enable trace output
+     * @param pContextLog  logging context
+     * @param strApiKey    optional API key, sent as header "X-API-KEY"
      */
-    constructor(strAddress:string, bTraceMode:boolean,pContextLog?:IContextLog|undefined) {
+    constructor(strAddress:string, bTraceMode:boolean,pContextLog?:IContextLog|undefined, strApiKey?:string) {
         this.ServiceAddress = strAddress;
+        if(strApiKey) this.ApiKey = strApiKey;
         if(bTraceMode != undefined) this.TraceMode = bTraceMode;
         this.ContextLog = pContextLog;
         this.trace("Trace mode for Stirling Service enabled");
@@ -139,15 +145,24 @@ export class CStirlingService {
         }
         this.log(" - calling service : " + strAddress)
         this.startServiceTimer();
-        return fetch(strAddress, 
+        let oHeaders:Record<string,string> = {
+            "Host": oAddressURL.hostname,
+            "Accept": "*/*"
+        };
+        if(this.ApiKey) oHeaders["X-API-KEY"] = this.ApiKey;
+        let oResponse = await fetch(strAddress, 
          {
             method: "POST",
-            headers: {
-                "Host": oAddressURL.hostname,
-                "Accept": "*/*"
-            },
+            headers: oHeaders,
             body: oFormData
         });
+        if(!oResponse.ok) {
+            let strBody = await oResponse.text().catch(() => "");
+            let strHint = (oResponse.status == 401 || oResponse.status == 403) 
+                ? " - check the API key of the Stirling service configuration" : "";
+            throw new Error(`Stirling service call failed (${oResponse.status} ${oResponse.statusText}): ${strBody}${strHint}`);
+        }
+        return oResponse;
     }
     // #endregion
 

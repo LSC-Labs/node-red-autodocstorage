@@ -84,7 +84,7 @@ module.exports = function(RED) {
         oNode.on('input', function(oMsg,pNodeSend,pNodeDone) {
             let oFinalStatus = oReadyStatus;
             let oNodeContext = new AUTODOC.CNodeObjectContext(this,oConfig,oMsg,"scanPDFText");
-            let oStirlingService = new STIRLING.CStirlingService(oStirlingServiceNode.Address,oStirlingServiceNode.TraceMode, oNodeContext); 
+            let oStirlingService = new STIRLING.CStirlingService(oStirlingServiceNode.Address,oStirlingServiceNode.TraceMode, oNodeContext, oStirlingServiceNode.ApiKey); 
             oNodeContext.log("- (STIRLING) ocr scan of document " + oMsg.payload);
             try {
                 if(FS.existsSync(oMsg.payload)) {
@@ -118,6 +118,10 @@ module.exports = function(RED) {
                                 oFinalStatus = {text:"unknown mode : " + oConfig.operation,color:"red", shape:"dot"};
                                 break;
                         }
+                    }).catch(oError => {
+                        oNodeContext.error(oError);
+                        oNode.status({fill:"red",shape:"dot",text:oError.message});
+                        pNodeDone(oError);
                     });
                 }
             } catch(ex) {

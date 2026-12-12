@@ -15,7 +15,7 @@ module.exports = function(RED) {
 
         oNode.on('input', function(oMsg,pNodeSend,pNodeDone) {
             let oContext = new AUTODOC.CNodeObjectContext(oNode,oConfig,oMsg,"readPDFText");
-            let oStirlingService = new STIRLING.CStirlingService(oStirlingServiceNode.Address,oStirlingServiceNode.TraceMode,oContext); 
+            let oStirlingService = new STIRLING.CStirlingService(oStirlingServiceNode.Address,oStirlingServiceNode.TraceMode, oContext, oStirlingServiceNode.ApiKey); 
             oContext.log("- reading text from " + oMsg.payload);
             let oFinalStatus = STATUS_READY;
             try {

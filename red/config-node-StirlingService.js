@@ -13,6 +13,8 @@ module.exports = function(RED) {
         this.Address = oConfig.Address;
         this.Version = oConfig.Version;
         this.TraceMode = oConfig.TraceMode;
+        // API key (stored as node-red credential, not exported with the flow)
+        this.ApiKey = this.credentials ? this.credentials.ApiKey : undefined;
         // New Implementation of Service Class
        /*
         this.Service = new STIRLING.CStirlingService(oConfig.Address);
@@ -21,5 +23,9 @@ module.exports = function(RED) {
         */
         }
 
-    RED.nodes.registerType("stirling-service",StirlingServiceNode);
+    RED.nodes.registerType("stirling-service",StirlingServiceNode, {
+        credentials: {
+            ApiKey: { type: "password" }
+        }
+    });
 }

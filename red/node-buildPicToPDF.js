@@ -33,7 +33,7 @@ module.exports = function(RED) {
 
         oNode.on('input', function(oMsg,pNodeSend,pNodeDone) {
             let oNodeContext = new AUTODOC.CNodeObjectContext(this,oConfig,oMsg,"buildPicToPDF");
-            let oStirlingService = new STIRLING.CStirlingService(oStirlingServiceConfig.Address,oStirlingServiceConfig.TraceMode, oNodeContext); 
+            let oStirlingService = new STIRLING.CStirlingService(oStirlingServiceConfig.Address,oStirlingServiceConfig.TraceMode, oNodeContext, oStirlingServiceConfig.ApiKey); 
             let oFileNames = getFileNames(oMsg.payload)
             oStirlingService.buildFromPicturesAsync(oFileNames,oConfig,null).then(oData => {
                 let strTargetFileName = (typeof oFileNames === 'string ') ? oFileNames : oFileNames[0];

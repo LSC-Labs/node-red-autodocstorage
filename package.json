@@ -1,6 +1,6 @@
 {
   "name": "@lsc-labs/node-red-contrib-autodocstorage",
-  "version": "1.0.4",
+  "version": "1.2.0",
   "description": "Automatic document storage system",
   "main": "lsc-autodocstorage.js",
   "scripts": {
@@ -11,7 +11,6 @@
     "test-nodes": "mocha \"test/**/*_spec.js\"",
     "test-libs": "mocha \"src/test/**/*_spec.js\"",
     "publish-npm-package": "npm publish"
-
   },
   "keywords": [
     "node-red",

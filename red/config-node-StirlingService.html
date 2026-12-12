@@ -14,6 +14,10 @@
             // Trace mode on/off for this service
             TraceMode: { value: false }
         },
+        credentials: {
+            // API key of a Stirling user (Settings -> API Keys)
+            ApiKey: { type: "password" }
+        },
         label: function() {
             return this.Address + ( this.Name ? " - (" + this.Name + ")" : "") || "Stirling Service";
         },
@@ -27,6 +31,11 @@
     <div class="form-row">
         <label for="node-config-input-Address"><i class="fa fa-globe"></i> <span data-i18n="StirlingService.Address.label"></span></label>
         <input type="text" id="node-config-input-Address" placeholder="http://....">
+    </div>
+
+    <div class="form-row">
+        <label for="node-config-input-ApiKey"><i class="fa fa-key"></i> <span data-i18n="StirlingService.ApiKey.label"></span></label>
+        <input type="password" id="node-config-input-ApiKey" placeholder="X-API-KEY">
     </div>
 
     <div class="form-row">
@@ -48,6 +57,9 @@
 <script type="text/html" data-help-name="stirling-service">
     <p>Stirling Service Configuration</p>
     The address and the port of the Stirling Service is needed.<br/>
+    If login is enabled on the Stirling server (default since newer versions), an <b>API key</b> is required.
+    Sign in to Stirling and open <i>Settings &rarr; API Keys</i> (German UI: <i>Einstellungen &rarr; API-Schlüssel</i>) to create one.
+    The key is sent as HTTP header <code>X-API-KEY</code>.<br/>
     To install, you can find the Stirling PDF Service here : <a href="https://github.com/Stirling-Tools/Stirling-PDF">https://github.com/Stirling-Tools/Stirling-PDF</a>
     , or use a docker installation as described here: <a hreef="https://stirlingtools.com/docs/Getting%20started/Installation/Docker/Docker%20Install/">https://stirlingtools.com/docs/Getting%20started/Installation/Docker/Docker%20Install/</a><div class=""></div>
 </script>
