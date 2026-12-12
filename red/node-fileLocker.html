@@ -21,6 +21,14 @@
             <label for="node-input-FilterMasks"><i class="fa fa-filter"></i> <span data-i18n="fileLocker.FilterMasks.label"></span></label>
             <input  id="node-input-FilterMasks" type="text"  placeholder="File extensions, i.E. '*' or 'pdf;txt'" value="pdf">
         </div>
+        <div class="form-row" id="node-block-stableTime">
+            <label for="node-input-stableTime"><i class="fa fa-hourglass-half"></i> <span data-i18n="fileLocker.StableTime.label"></span></label>
+            <input  id="node-input-stableTime" type="text" style="width:60px"> <span data-i18n="fileLocker.StableTime.text"></span>
+        </div>
+        <div class="form-row" id="node-block-maxWaitTime">
+            <label for="node-input-maxWaitTime"><i class="fa fa-clock-o"></i> <span data-i18n="fileLocker.MaxWaitTime.label"></span></label>
+            <input  id="node-input-maxWaitTime" type="text" style="width:60px"> <span data-i18n="fileLocker.MaxWaitTime.text"></span>
+        </div>
     </div>
 
     <div class="form-row" id="node-block-ChangeEvents">
@@ -79,6 +87,11 @@
 
             // File Extensions without a '.' - normaly pdf
             FilterMasks:      { value: "",   },
+
+            // Wait until the file is completely written (seconds without change), 0 = no wait
+            stableTime:       { value: 2,  validate: RED.validators.number(true) },
+            // Max. time to wait for a stable file (seconds)
+            maxWaitTime:      { value: 60, validate: RED.validators.number(true) },
 
         },
 

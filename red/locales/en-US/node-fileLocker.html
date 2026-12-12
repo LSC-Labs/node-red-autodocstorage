@@ -14,6 +14,14 @@
                 <li>If no lock is in place, the module tries to set the lock - the message will be sent on port 1.</li>
             </ul>
         </li>
+        <li>Wait until the file is complete (lock modes only)<br/>
+            New files are often reported by the file watcher while they are still being written (i.e. by a scanner or a network copy).
+            If <i>Wait stable</i> is &gt; 0, the node sets the lock first and then waits until size and modification time
+            of the file did not change for this number of seconds. Only then the message is sent on port 1.
+            If the file does not become stable within <i>Max. wait</i> seconds, or the file disappears,
+            the lock is removed again and the message is sent on port 3.
+            A value of 0 disables the wait (behaviour of former versions).
+        </li>
         <li>Lock the file (increment)<br/>
             Sets (if no lock is in place) or increment the lock counter (if there is already a lock in place).
             In any case, the message will be sent on port 2.<br/>

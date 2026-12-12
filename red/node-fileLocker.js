@@ -26,10 +26,18 @@ module.exports = function(RED) {
                 // but to be honest, maybe it will be sent on a later version.
                 oContext.log("- file is a lock file or the storage log - no further processing (ignoring)");
             } else {
-                // Default send message...
-                let tSendMsg = [null,null,oMsg];
-                tSendMsg = oFileLocker.processLockRequest();
-                if(tSendMsg) pNodeSend(tSendMsg);
+                // async: lock modes may wait until the file is completely written (stableTime)
+                oNode.status({ fill:"blue", shape:"dot", text:"processing" });
+                oFileLocker.processLockRequest().then(tSendMsg => {
+                    if(tSendMsg) pNodeSend(tSendMsg);
+                    oNode.status({});
+                    pNodeDone();
+                }).catch(oError => {
+                    oContext.error(oError);
+                    oNode.status({ fill:"red", shape:"dot", text: oError.message });
+                    pNodeDone(oError);
+                });
+                return;
             }
             pNodeDone();
         });

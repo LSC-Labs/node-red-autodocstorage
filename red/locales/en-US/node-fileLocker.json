@@ -34,6 +34,16 @@
             "label": "Extensions"
         },
 
+        "StableTime": {
+            "label": "Wait stable",
+            "text":  "seconds without change before processing (0 = no wait)"
+        },
+
+        "MaxWaitTime": {
+            "label": "Max. wait",
+            "text":  "seconds, then give up (port 3)"
+        },
+
         "ChangeEvents": {
             "label": "Changes",
             "selectOptions": "Changes",

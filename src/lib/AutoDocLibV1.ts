@@ -11,6 +11,7 @@ import * as CONST from "./AutoDocDefs";
 
 import * as FS from "fs";
 import * as PATH from "path";
+import { setTimeout as sleep } from "timers/promises";
 
 // #region common functions
 
@@ -903,10 +904,10 @@ enum LockStatus  {
 export class CFileLocker  {
 
     LOCK_FILE_EXTENSION: string     = ".lock";
-    private _ForFileName:string;
+    private _ForFileName:string;                            // the file to be locked
     private _LockStatus: LockStatus = LockStatus.unknown;
-    private _LockData:   LockData | undefined;
-    private Context: CNodeObjectContext;
+    private _LockData:   LockData | undefined;              // content of the lockfile
+    private Context:     CNodeObjectContext;                // context infos (NODE RED settings)
     /**
      *
      */
@@ -914,8 +915,6 @@ export class CFileLocker  {
         this.Context = oContext;
         this._ForFileName = oContext.Message?.getSourceFilename();
     }
-
-
 
 
     /**
@@ -937,6 +936,11 @@ export class CFileLocker  {
         return(isValid);
     }
 
+    /**
+     * check if it is the storage log file.
+     * @param strFileName 
+     * @returns 
+     */
     public isStorageLogFile(strFileName?: string) : boolean {
         let strFileToCheck = strFileName ?? this._ForFileName;
         let oFileInfo = new CFileInfo(strFileToCheck);
@@ -1151,12 +1155,57 @@ export class CFileLocker  {
         return(bResult);
     }
 
-    private processSetLock() : (nodered.NodeMessage|null|undefined)[] {
+    /**
+     * Waits until the file is completely written (i.e. by a scanner or a network copy).
+     * The file is "stable", if size and modification time did not change for
+     * Config.stableTime seconds (and the size is > 0).
+     * Gives up after Config.maxWaitTime seconds or if the file disappears.
+     * If Config.stableTime is not set or 0, no wait takes place (behaviour of former versions).
+     * @returns true if the file is stable (or no wait is configured), false on timeout or missing file
+     */
+    public async waitForStableFile() : Promise<boolean> {
+        const nStableMs = (Number(this.Context.Config.stableTime) || 0) * 1000;
+        if(nStableMs <= 0) return(true);
+        const nMaxWaitMs = Math.max((Number(this.Context.Config.maxWaitTime) || 60) * 1000, nStableMs);
+        const nPollMs    = Math.min(1000, nStableMs);
+        const nStart     = Date.now();
+        let strLastState = "";
+        let nStableSince = nStart;
+        this.Context.log(` - waiting until file is stable (${nStableMs/1000}s, max ${nMaxWaitMs/1000}s): ${this._ForFileName}`);
+        while(Date.now() - nStart <= nMaxWaitMs) {
+            let oStat: FS.Stats;
+            try {
+                oStat = FS.statSync(this._ForFileName);
+            } catch {
+                this.Context.warn(` - file disappeared while waiting: ${this._ForFileName}`);
+                return(false);
+            }
+            const strState = `${oStat.size}/${oStat.mtimeMs}`;
+            if(strState != strLastState || oStat.size == 0) {
+                strLastState = strState;
+                nStableSince = Date.now();
+            } else if(Date.now() - nStableSince >= nStableMs) {
+                this.Context.log(` - file is stable after ${(Date.now() - nStart)/1000}s (${oStat.size} bytes): ${this._ForFileName}`);
+                return(true);
+            }
+            await sleep(nPollMs);
+        }
+        this.Context.warn(` - file did not become stable within ${nMaxWaitMs/1000}s: ${this._ForFileName}`);
+        return(false);
+    }
+
+    private async processSetLock() : Promise<(nodered.NodeMessage|null|undefined)[]> {
         let tSendMsg : (nodered.NodeMessage|null|undefined)[] = [];
         if(this.doesLockFileFilterMatch()) {
             if(this.setLock()) {
-                tSendMsg = [this.Context.getMessage(),null,null];
-                this.Context.log(" - file locked: " + this._ForFileName);
+                // lock first (blocks further change events of the same file), then wait until the file is complete
+                if(await this.waitForStableFile()) {
+                    tSendMsg = [this.Context.getMessage(),null,null];
+                    this.Context.log(" - file locked: " + this._ForFileName);
+                } else {
+                    this.removeLock(true);
+                    tSendMsg = [null,null,this.Context.getMessage()];
+                }
             }
             else {
                 tSendMsg = [null,null,this.Context.getMessage()];
@@ -1171,12 +1220,17 @@ export class CFileLocker  {
         return(tSendMsg);
     }
 
-    private processIncrementLock(): (nodered.NodeMessage|null|undefined)[] {
+    private async processIncrementLock(): Promise<(nodered.NodeMessage|null|undefined)[]> {
         let tSendMsg :(nodered.NodeMessage|null|undefined)[] = [null,this.Context.getMessage() ];
         if(this.doesLockFileFilterMatch()) {
             if(this.incrementLock()) {
-                this.Context.log(" - file lock incremented: " + this._ForFileName);
-                tSendMsg = [this.Context.getMessage(),null,null];
+                if(await this.waitForStableFile()) {
+                    this.Context.log(" - file lock incremented: " + this._ForFileName);
+                    tSendMsg = [this.Context.getMessage(),null,null];
+                } else {
+                    this.removeLock(false);
+                    tSendMsg = [null,null,this.Context.getMessage()];
+                }
             } else {
                 this.Context.error(`File lock increment error on: ${this._ForFileName}`);
                 tSendMsg = [null,null,this.Context.getMessage()];
@@ -1208,18 +1262,23 @@ export class CFileLocker  {
         return(tSendMsg);
     }
 
-    public processLockRequest() :(nodered.NodeMessage|null|undefined)[]  {
+    /**
+     * Entry Point to process the lock request,
+     * depending on the user configuration.
+     * @returns 
+     */
+    public async processLockRequest() : Promise<(nodered.NodeMessage|null|undefined)[]>  {
         let tSendMsg:(nodered.NodeMessage|null|undefined)[] = [];
 
         if(this.doesChangeEventMatch()) {
             this.Context.log(`- processing requested lock action : "${this.Context.Config.lockMode}" on "${this._ForFileName}"`);
             switch(this.Context.Config.lockMode) {
                 case "setLock": 
-                    tSendMsg = this.processSetLock();
+                    tSendMsg = await this.processSetLock();
                     break;
                     
                 case "incrementLock" : 
-                    tSendMsg = this.processIncrementLock();
+                    tSendMsg = await this.processIncrementLock();
                     break;
 
                 case "removeLock" : 

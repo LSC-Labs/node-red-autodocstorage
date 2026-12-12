@@ -45,6 +45,7 @@ const TSLibV1_1 = require("./TSLibV1");
 const CONST = __importStar(require("./AutoDocDefs"));
 const FS = __importStar(require("fs"));
 const PATH = __importStar(require("path"));
+const promises_1 = require("timers/promises");
 // #region common functions
 function writeToStorageLogOf(strSourceFileName, strMessage) {
     if (strSourceFileName) {
@@ -820,10 +821,10 @@ var LockStatus;
 })(LockStatus || (LockStatus = {}));
 class CFileLocker {
     LOCK_FILE_EXTENSION = ".lock";
-    _ForFileName;
+    _ForFileName; // the file to be locked
     _LockStatus = LockStatus.unknown;
-    _LockData;
-    Context;
+    _LockData; // content of the lockfile
+    Context; // context infos (NODE RED settings)
     /**
      *
      */
@@ -850,6 +851,11 @@ class CFileLocker {
         }
         return (isValid);
     }
+    /**
+     * check if it is the storage log file.
+     * @param strFileName
+     * @returns
+     */
     isStorageLogFile(strFileName) {
         let strFileToCheck = strFileName ?? this._ForFileName;
         let oFileInfo = new TSLibV1_1.CFileInfo(strFileToCheck);
@@ -1064,12 +1070,60 @@ class CFileLocker {
         }
         return (bResult);
     }
-    processSetLock() {
+    /**
+     * Waits until the file is completely written (i.e. by a scanner or a network copy).
+     * The file is "stable", if size and modification time did not change for
+     * Config.stableTime seconds (and the size is > 0).
+     * Gives up after Config.maxWaitTime seconds or if the file disappears.
+     * If Config.stableTime is not set or 0, no wait takes place (behaviour of former versions).
+     * @returns true if the file is stable (or no wait is configured), false on timeout or missing file
+     */
+    async waitForStableFile() {
+        const nStableMs = (Number(this.Context.Config.stableTime) || 0) * 1000;
+        if (nStableMs <= 0)
+            return (true);
+        const nMaxWaitMs = Math.max((Number(this.Context.Config.maxWaitTime) || 60) * 1000, nStableMs);
+        const nPollMs = Math.min(1000, nStableMs);
+        const nStart = Date.now();
+        let strLastState = "";
+        let nStableSince = nStart;
+        this.Context.log(` - waiting until file is stable (${nStableMs / 1000}s, max ${nMaxWaitMs / 1000}s): ${this._ForFileName}`);
+        while (Date.now() - nStart <= nMaxWaitMs) {
+            let oStat;
+            try {
+                oStat = FS.statSync(this._ForFileName);
+            }
+            catch {
+                this.Context.warn(` - file disappeared while waiting: ${this._ForFileName}`);
+                return (false);
+            }
+            const strState = `${oStat.size}/${oStat.mtimeMs}`;
+            if (strState != strLastState || oStat.size == 0) {
+                strLastState = strState;
+                nStableSince = Date.now();
+            }
+            else if (Date.now() - nStableSince >= nStableMs) {
+                this.Context.log(` - file is stable after ${(Date.now() - nStart) / 1000}s (${oStat.size} bytes): ${this._ForFileName}`);
+                return (true);
+            }
+            await (0, promises_1.setTimeout)(nPollMs);
+        }
+        this.Context.warn(` - file did not become stable within ${nMaxWaitMs / 1000}s: ${this._ForFileName}`);
+        return (false);
+    }
+    async processSetLock() {
         let tSendMsg = [];
         if (this.doesLockFileFilterMatch()) {
             if (this.setLock()) {
-                tSendMsg = [this.Context.getMessage(), null, null];
-                this.Context.log(" - file locked: " + this._ForFileName);
+                // lock first (blocks further change events of the same file), then wait until the file is complete
+                if (await this.waitForStableFile()) {
+                    tSendMsg = [this.Context.getMessage(), null, null];
+                    this.Context.log(" - file locked: " + this._ForFileName);
+                }
+                else {
+                    this.removeLock(true);
+                    tSendMsg = [null, null, this.Context.getMessage()];
+                }
             }
             else {
                 tSendMsg = [null, null, this.Context.getMessage()];
@@ -1083,12 +1137,18 @@ class CFileLocker {
         }
         return (tSendMsg);
     }
-    processIncrementLock() {
+    async processIncrementLock() {
         let tSendMsg = [null, this.Context.getMessage()];
         if (this.doesLockFileFilterMatch()) {
             if (this.incrementLock()) {
-                this.Context.log(" - file lock incremented: " + this._ForFileName);
-                tSendMsg = [this.Context.getMessage(), null, null];
+                if (await this.waitForStableFile()) {
+                    this.Context.log(" - file lock incremented: " + this._ForFileName);
+                    tSendMsg = [this.Context.getMessage(), null, null];
+                }
+                else {
+                    this.removeLock(false);
+                    tSendMsg = [null, null, this.Context.getMessage()];
+                }
             }
             else {
                 this.Context.error(`File lock increment error on: ${this._ForFileName}`);
@@ -1119,16 +1179,21 @@ class CFileLocker {
         }
         return (tSendMsg);
     }
-    processLockRequest() {
+    /**
+     * Entry Point to process the lock request,
+     * depending on the user configuration.
+     * @returns
+     */
+    async processLockRequest() {
         let tSendMsg = [];
         if (this.doesChangeEventMatch()) {
             this.Context.log(`- processing requested lock action : "${this.Context.Config.lockMode}" on "${this._ForFileName}"`);
             switch (this.Context.Config.lockMode) {
                 case "setLock":
-                    tSendMsg = this.processSetLock();
+                    tSendMsg = await this.processSetLock();
                     break;
                 case "incrementLock":
-                    tSendMsg = this.processIncrementLock();
+                    tSendMsg = await this.processIncrementLock();
                     break;
                 case "removeLock":
                     tSendMsg = this.processRemoveLock(false);
